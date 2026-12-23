@@ -1,10 +1,16 @@
 import { createContext, useContext } from 'react';
 
+import type { SavedDesign } from '@/features/studio/data/saved-design';
 import type { InquiryItem } from '@/shared/types/catalogue';
 
 export interface InquiryBasketContextValue {
   items: InquiryItem[];
+  designs: SavedDesign[];
+  /** Designs plus gift lines: the number on the project button. */
+  totalEntries: number;
   totalItems: number;
+  saveDesign: (design: SavedDesign) => void;
+  removeDesign: (design: SavedDesign) => void;
   isDrawerOpen: boolean;
   addItem: (item: InquiryItem) => void;
   removeItem: (productSlug: string) => void;

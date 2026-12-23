@@ -1,6 +1,28 @@
-# Ajjoria Shoppe Starter
+# Ajjoria
 
-Production-grade full-stack starter for a scalable business website using `npm` workspaces with independent `client/` and `server/` apps.
+Website for Ajjoria, a complete home interiors business in Dehradun. Visitors design each service in live 3D, collect the designs in one project, and send it by WhatsApp or email.
+
+## How the 3D studio works
+
+Everything is in `client/src/features/studio`:
+
+| Folder | Job |
+| --- | --- |
+| `data/services.ts` | Every service, its options, ready-made looks and advice. **Add or change options here first.** |
+| `materials/` | The finish list, and the code that draws wood, stone and tiles from noise (no photo files) |
+| `engine/` | Shared 3D parts: camera, lights, wall panels, furniture |
+| `scenes/` | One file per service that turns the chosen options into a room |
+| `routes/studio-page.tsx` | The page: preview, options, save, share, quote |
+
+The chosen options live in the web address, for example `/services/wall-panelling?profile=fluted&finish=oak`. That is why refresh, back and shared links work with no database.
+
+After changing a scene or a look, retake its sample pictures (needs Playwright): start `npm run dev:client`, then `npm run looks --workspace client`.
+
+## Where inquiries go
+
+Set `VITE_WHATSAPP_NUMBER` in `client/.env` (digits only, country code first) and rebuild. While it is empty, inquiries open as an email to ajjoria.shoppe@gmail.com. The code is `client/src/features/contact/contact-channel.ts`.
+
+The website does not need the server yet.
 
 ## Stack
 

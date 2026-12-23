@@ -3,9 +3,21 @@ import type { ReactNode } from 'react';
 
 import { InquiryBasketContext } from '@/features/inquiry-basket/context/inquiry-basket-context';
 import { minimumQuantity, parseStoredBasket } from '@/features/inquiry-basket/lib/stored-basket';
+import { parseStoredDesigns, type SavedDesign } from '@/features/studio/data/saved-design';
 import type { InquiryItem } from '@/shared/types/catalogue';
 
 const STORAGE_KEY = 'ajjoria-inquiry-basket';
+const DESIGNS_KEY = 'ajjoria-designs';
+
+const isSameDesign = (a: SavedDesign, b: SavedDesign) => a.service === b.service && a.query === b.query;
+
+function readStoredDesigns() {
+  try {
+    return parseStoredDesigns(window.localStorage.getItem(DESIGNS_KEY));
+  } catch {
+    return [];
+  }
+}
 
 function readStoredItems() {
   if (typeof window === 'undefined') {
@@ -21,6 +33,7 @@ function readStoredItems() {
 
 export function InquiryBasketProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<InquiryItem[]>(readStoredItems);
+  const [designs, setDesigns] = useState<SavedDesign[]>(readStoredDesigns);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -30,6 +43,23 @@ export function InquiryBasketProvider({ children }: { children: ReactNode }) {
       // Storage can be full or blocked in private mode; the basket still works for this visit.
     }
   }, [items]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(DESIGNS_KEY, JSON.stringify(designs));
+    } catch {
+      // Same as above: keep working without storage.
+    }
+  }, [designs]);
+
+  const saveDesign = useCallback((design: SavedDesign) => {
+    setDesigns((current) => (current.some((entry) => isSameDesign(entry, design)) ? current : [...current, design]));
+    setIsDrawerOpen(true);
+  }, []);
+
+  const removeDesign = useCallback((design: SavedDesign) => {
+    setDesigns((current) => current.filter((entry) => !isSameDesign(entry, design)));
+  }, []);
 
   const addItem = useCallback((item: InquiryItem) => {
     setItems((currentItems) => {
@@ -66,6 +96,7 @@ export function InquiryBasketProvider({ children }: { children: ReactNode }) {
 
   const clearBasket = useCallback(() => {
     setItems([]);
+    setDesigns([]);
   }, []);
 
   const openDrawer = useCallback(() => {
@@ -79,6 +110,10 @@ export function InquiryBasketProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       items,
+      designs,
+      totalEntries: items.length + designs.length,
+      saveDesign,
+      removeDesign,
       totalItems: items.reduce((total, item) => total + item.quantity, 0),
       isDrawerOpen,
       addItem,
@@ -88,7 +123,7 @@ export function InquiryBasketProvider({ children }: { children: ReactNode }) {
       openDrawer,
       closeDrawer,
     }),
-    [addItem, clearBasket, closeDrawer, isDrawerOpen, items, openDrawer, removeItem, updateQuantity],
+    [addItem, clearBasket, closeDrawer, designs, isDrawerOpen, items, openDrawer, removeDesign, removeItem, saveDesign, updateQuantity],
   );
 
   return <InquiryBasketContext.Provider value={value}>{children}</InquiryBasketContext.Provider>;

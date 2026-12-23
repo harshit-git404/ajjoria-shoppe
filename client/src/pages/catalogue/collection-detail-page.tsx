@@ -19,11 +19,11 @@ export function CollectionDetailPage() {
   }, [collection]);
 
   if (!slug) {
-    return <Navigate to="/collections" replace />;
+    return <Navigate to="/services/gifting" replace />;
   }
 
   if (!collection) {
-    return <Navigate to="/collections" replace />;
+    return <Navigate to="/services/gifting" replace />;
   }
 
   const collectionProducts = getProductsByCollectionSlug(collection.slug);
@@ -36,7 +36,7 @@ export function CollectionDetailPage() {
         title={collection.name}
         description={collection.description}
         meta={
-          <Link to="/collections" className="link-underline text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
+          <Link to="/services/gifting" className="link-underline text-xs font-semibold uppercase tracking-[0.18em] text-white/80">
             Collections
           </Link>
         }

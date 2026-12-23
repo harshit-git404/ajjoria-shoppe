@@ -21,11 +21,11 @@ export function ProductDetailPage() {
   }, [product]);
 
   if (!slug) {
-    return <Navigate to="/collections" replace />;
+    return <Navigate to="/services/gifting" replace />;
   }
 
   if (!product) {
-    return <Navigate to="/collections" replace />;
+    return <Navigate to="/services/gifting" replace />;
   }
 
   const collection = getCollectionBySlug(product.collection);
@@ -56,7 +56,7 @@ export function ProductDetailPage() {
         >
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.16em]">
-              <Link to={collection ? `/collections/${collection.slug}` : '/collections'} className="link-underline text-secondary">
+              <Link to={collection ? `/collections/${collection.slug}` : '/services/gifting'} className="link-underline text-secondary">
                 {collection?.name ?? 'Ajjoria catalogue'}
               </Link>
               <span className="text-muted-foreground">/</span>

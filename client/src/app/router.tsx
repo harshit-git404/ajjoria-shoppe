@@ -1,10 +1,10 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 
 import { HomePage } from '@/features/home/routes/home-page';
 import { InquiryPage } from '@/features/inquiry/routes/inquiry-page';
+import { StudioPage } from '@/features/studio/routes/studio-page';
 import { AppShell } from '@/layouts/app-shell';
 import { CollectionDetailPage } from '@/pages/catalogue/collection-detail-page';
-import { CollectionsPage } from '@/pages/catalogue/collections-page';
 import { ProductDetailPage } from '@/pages/catalogue/product-detail-page';
 import { ErrorPage, NotFoundPage } from '@/pages/system/error-page';
 
@@ -19,8 +19,13 @@ export const router = createBrowserRouter([
         element: <HomePage />,
       },
       {
+        path: 'services/:slug',
+        element: <StudioPage />,
+      },
+      {
         path: 'collections',
-        element: <CollectionsPage />,
+        // Collections now live inside the gifting service. Old links keep working.
+        element: <Navigate to="/services/gifting" replace />,
       },
       {
         path: 'collections/:slug',

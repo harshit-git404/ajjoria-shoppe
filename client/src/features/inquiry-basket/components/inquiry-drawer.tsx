@@ -7,10 +7,11 @@ import { contactChannel } from '@/features/contact/contact-channel';
 import { trackCatalogueEvent } from '@/features/analytics/analytics';
 import { useInquiryBasket } from '@/features/inquiry-basket/context/inquiry-basket-context';
 import { createBasketInquiryUrl } from '@/features/inquiry-basket/lib/basket-inquiry';
+import { designPath, summarizeDesign } from '@/features/studio/data/saved-design';
 
 export function InquiryDrawer() {
-  const { clearBasket, closeDrawer, isDrawerOpen, items, removeItem, totalItems, updateQuantity } = useInquiryBasket();
-  const inquiryUrl = createBasketInquiryUrl(items);
+  const { clearBasket, closeDrawer, designs, isDrawerOpen, items, removeDesign, removeItem, totalEntries, updateQuantity } = useInquiryBasket();
+  const inquiryUrl = createBasketInquiryUrl(items, designs);
 
   useEffect(() => {
     document.body.style.overflow = isDrawerOpen ? 'hidden' : '';
@@ -40,28 +41,25 @@ export function InquiryDrawer() {
     <div inert={!isDrawerOpen} className={isDrawerOpen ? 'pointer-events-auto fixed inset-0 z-[70]' : 'pointer-events-none fixed inset-0 z-[70]'}>
       <button
         type="button"
-        aria-label="Close inquiry drawer"
+        aria-label="Close project"
         onClick={closeDrawer}
         className={`absolute inset-0 bg-primary/30 backdrop-blur-[2px] transition-opacity duration-500 ${
           isDrawerOpen ? 'opacity-100' : 'opacity-0'
         }`}
       />
       <aside
-        aria-label="Inquiry basket"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-[480px] flex-col bg-[#fbf9f7] shadow-[0_24px_80px_rgba(19,33,29,0.22)] transition-transform duration-500 ease-out ${
-          isDrawerOpen ? 'translate-x-0' : 'translate-x-full'
+        aria-label="My project"
+        className={`absolute right-0 top-0 flex h-full w-full max-w-[480px] flex-col bg-[#fbf9f7] transition-transform duration-500 ease-out ${
+          isDrawerOpen ? 'translate-x-0 shadow-[0_24px_80px_rgba(19,33,29,0.22)]' : 'translate-x-full'
         }`}
       >
         <div className="border-b border-border px-6 py-6 md:px-8">
           <div className="flex items-start justify-between gap-5">
-            <div className="space-y-2">
-              <p className="eyebrow text-secondary">Ajjoria inquiry</p>
-              <h2 className="font-display text-3xl leading-tight text-primary">A considered gifting brief.</h2>
-            </div>
+            <h2 className="font-display text-3xl leading-tight text-primary">My project</h2>
             <button
               type="button"
               onClick={closeDrawer}
-              aria-label="Close inquiry drawer"
+              aria-label="Close project"
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-primary hover:border-secondary hover:bg-white"
             >
               <span className="material-symbols-outlined text-[20px]">close</span>
@@ -70,21 +68,45 @@ export function InquiryDrawer() {
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-6 md:px-8">
-          {items.length === 0 ? (
+          {totalEntries === 0 ? (
             <div className="space-y-5 py-12">
               <p className="text-sm leading-7 text-muted-foreground">
-                Your inquiry is empty. Explore the catalogue and add pieces that suit the occasion, audience, and tone.
+                Nothing here yet. Design a kitchen, a wall or a whole room, add it here, and send everything to us in one message.
               </p>
               <Link
-                to="/collections"
+                to="/#services"
                 onClick={closeDrawer}
                 className="inline-flex rounded-full bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-primary-foreground"
               >
-                Explore collections
+                Choose a service
               </Link>
             </div>
           ) : (
             <div className="space-y-5">
+              {designs.map((design) => {
+                const summary = summarizeDesign(design);
+
+                if (!summary) {
+                  return null;
+                }
+
+                return (
+                  <article key={designPath(design)} className="border-b border-border pb-5">
+                    <Link to={designPath(design)} onClick={closeDrawer} className="font-display text-xl text-primary hover:text-secondary">
+                      {summary.service.name}
+                    </Link>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{summary.choices.map((choice) => choice.value).join(', ')}</p>
+                    <div className="mt-3 flex gap-6 text-sm font-semibold">
+                      <Link to={designPath(design)} onClick={closeDrawer} className="text-primary underline underline-offset-4">
+                        Edit design
+                      </Link>
+                      <button type="button" onClick={() => removeDesign(design)} className="text-muted-foreground hover:text-primary">
+                        Remove
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
               {items.map((item) => {
                 const product = products.find((entry) => entry.slug === item.productSlug);
 
@@ -139,18 +161,18 @@ export function InquiryDrawer() {
 
         <div className="border-t border-border bg-white/55 px-6 py-6 md:px-8">
           <div className="mb-5 flex items-center justify-between text-sm">
-            <span className="uppercase tracking-[0.14em] text-muted-foreground">Selected quantity</span>
-            <span className="font-semibold text-primary">{totalItems}</span>
+            <span className="uppercase tracking-[0.14em] text-muted-foreground">Saved so far</span>
+            <span className="font-semibold text-primary">{totalEntries}</span>
           </div>
           <div className="grid gap-3">
             <a
               href={inquiryUrl}
               target={contactChannel === 'whatsapp' ? '_blank' : undefined}
               rel="noreferrer"
-              onClick={() => trackCatalogueEvent('whatsapp_cta_clicked', { itemCount: totalItems, source: 'inquiry_drawer' })}
+              onClick={() => trackCatalogueEvent('whatsapp_cta_clicked', { itemCount: totalEntries, source: 'inquiry_drawer' })}
               className="rounded-full bg-primary px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:-translate-y-0.5"
             >
-              {contactChannel === 'whatsapp' ? 'Discuss on WhatsApp' : 'Discuss by email'}
+              {contactChannel === 'whatsapp' ? 'Send on WhatsApp' : 'Send by email'}
             </a>
             <button
               type="button"
@@ -159,9 +181,9 @@ export function InquiryDrawer() {
             >
               Continue browsing
             </button>
-            {items.length > 0 ? (
+            {totalEntries > 0 ? (
               <button type="button" onClick={clearBasket} className="text-xs uppercase tracking-[0.16em] text-muted-foreground hover:text-primary">
-                Clear inquiry
+                Clear project
               </button>
             ) : null}
           </div>
