@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, ScrollRestoration } from 'react-router-dom';
 
 import logoMark from '@/assets/branding/logo.png';
 import { InquiryDrawer } from '@/features/inquiry-basket/components/inquiry-drawer';
@@ -55,6 +55,7 @@ export function AppShell() {
         <Outlet />
       </main>
       <InquiryDrawer />
+      <ScrollRestoration />
     </div>
   );
 }

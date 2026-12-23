@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { InquiryBasketContext } from '@/features/inquiry-basket/context/inquiry-basket-context';
+import { minimumQuantity, parseStoredBasket } from '@/features/inquiry-basket/lib/stored-basket';
 import type { InquiryItem } from '@/shared/types/catalogue';
 
 const STORAGE_KEY = 'ajjoria-inquiry-basket';
@@ -12,8 +13,7 @@ function readStoredItems() {
   }
 
   try {
-    const storedItems = window.localStorage.getItem(STORAGE_KEY);
-    return storedItems ? (JSON.parse(storedItems) as InquiryItem[]) : [];
+    return parseStoredBasket(window.localStorage.getItem(STORAGE_KEY));
   } catch {
     return [];
   }
@@ -24,7 +24,11 @@ export function InquiryBasketProvider({ children }: { children: ReactNode }) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Storage can be full or blocked in private mode; the basket still works for this visit.
+    }
   }, [items]);
 
   const addItem = useCallback((item: InquiryItem) => {
@@ -54,9 +58,9 @@ export function InquiryBasketProvider({ children }: { children: ReactNode }) {
 
   const updateQuantity = useCallback((productSlug: string, quantity: number) => {
     setItems((currentItems) =>
-      currentItems
-        .map((item) => (item.productSlug === productSlug ? { ...item, quantity: Math.max(0, quantity) } : item))
-        .filter((item) => item.quantity > 0),
+      currentItems.map((item) =>
+        item.productSlug === productSlug ? { ...item, quantity: Math.max(minimumQuantity(productSlug), quantity) } : item,
+      ),
     );
   }, []);
 

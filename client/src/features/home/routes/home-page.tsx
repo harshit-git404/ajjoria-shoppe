@@ -1,11 +1,15 @@
 import { Leaf, Package, Heart, Clock } from 'lucide-react';
 
+import { Link } from 'react-router-dom';
+
 import logoMark from '@/assets/branding/logo.png';
 import logoWithTagline from '@/assets/branding/logo-with-tagline.png';
+import { ContactForm } from '@/features/contact/contact-form';
 
 const experiences = [
   {
     title: 'Welcome',
+    collectionSlug: 'employee-onboarding',
     description: 'Setting the tone for Day One.',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuCzVEPQVodQDvC4DY3BR-T1qSFFbzUR99aI5FbYjuF17mamkzhqSnPbZw_cFckch0hkRyiMOwQrRJ2ccEo0gyHc7nmm1s8H1FpudV2-dhgf0_zXAF9QJUJvzzdT1oSFAMDw2p0V5WM0HjCZOZTtu9CvpQ-g_8mgFOaBHmP2yu0gF-PCCFGB96udY4IHeruMw3Y0Tk9IUEc6FzcgsrECfGspnfM6heDVL_pdK33Q_VnemXHS4AO-9HJxA367IboPf-lYIBiiHgNVhNBr',
@@ -13,6 +17,7 @@ const experiences = [
   },
   {
     title: 'Appreciation',
+    collectionSlug: 'client-appreciation',
     description: 'Moments of genuine recognition.',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuC2upTliwnnU9Uc8rZUOD_aDEfaVGNo9cBK5hETxjdtMlWSjPdZqjjUYvJqOepAsodHe2jV3dXrDnwAuENkYVUvkEiReI8C-DkU7sNRj4BeQEsRC3n-3qvdfZOL0tjIKvjv_30HFNouGrX2oQgKjKXe3ulSMJ5aXv3Oadm31cizHB_nK1u9NpiMYQ3AUbbc1rag6-XpCjSb0m-NkPFwUxWUVpUjSqFI7Yh1egvnGObdstrjCEKBwKVdcU0-5r9TYjON9d0OC4DDGRUf',
@@ -20,6 +25,7 @@ const experiences = [
   },
   {
     title: 'Executive',
+    collectionSlug: 'executive-gifting',
     description: 'Distinction for decision makers.',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBbS6HBujtD5x1fN4Ln9qpVgZV2ll5PlLOGbmhY6FkdfR_udJsWnPdA1YrFsITk38NQhXl4QIvHaconACvfHnoKZnxVcmcybcuIWZhhjQGrth-b2iRCiQzXKL85QIckuRlWYJ2Zgugi03svypalNUpg_hE6MGx9dyLoByGYGnOgGK3KFUdsOFdDDARnpxLWlKpB6rtdwdG8urJlcm0I8EFLlOoPEyi3mGcj40deB6j0NfVkrIn9Bj3ApKR-b_RbXF9YhRXDI78RvZFf',
@@ -27,6 +33,7 @@ const experiences = [
   },
   {
     title: 'Culture & Wellness',
+    collectionSlug: 'wellness-culture',
     description: 'Nurturing the human behind the screen.',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuBN6129MnP-6qtXT5SILNQGMHt8bVIJb8j16N94389HukFzn4qSRkE5HXjEodoo6Kn5OAbmfryndJB-T30l1WyUYNDsEjTE-ypwZgDoUSlEtggEAM67rAskz33S7ELqQWhVd0BoibVpNaBEfguaNAylW99PwW1DnA9x9gnvE6rxFrKXYdKfcO4R771TqfzUTxaVTbnPwxa7yJDbaUV6rWeO17C71U4IVsz0f_iv03bq32sTlQA1VQ2zZ_HWvlsfk63XKm1Ds-KN23fj',
@@ -34,6 +41,7 @@ const experiences = [
   },
   {
     title: 'Client',
+    collectionSlug: 'client-appreciation',
     description: 'Fostering lasting partnerships.',
     image:
       'https://lh3.googleusercontent.com/aida-public/AB6AXuAEpVsYs6kLLyts_xWO0MmhS2P8ReFKtDZazNBa5i8G0aG4u0OPNFFE0S_DXYVBE6Q6XDQL8iW-ksb4GT320fdrwWRabwEIyiICTX_1YJ3oHTgicMSVJCaB-cdMYnei9ln2FBZFrsXNl3CBYa3J7RxN31XoKBYdfvgIaflADOrtgDDeBMsDEePCU8vkme3w-XxOkI-2RRlrxNob-JGizj7PnQlGDIrOc2w_TnzrSYesdnATeLgOrZuR-l23gJ5j8Hhv5eUthVO7gD5D',
@@ -82,12 +90,12 @@ export function HomePage() {
             feel more meaningful.
           </p>
           <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
-            <a
-              href="#collections"
+            <Link
+              to="/collections"
               className="rounded-[0.125rem] bg-[#e7c185] px-10 py-4 text-xs font-semibold uppercase tracking-[0.1em] text-[#281900] shadow-[0_18px_35px_rgba(20,16,8,0.18)] hover:-translate-y-0.5 hover:bg-[#edd09d]"
             >
               Explore Experiences
-            </a>
+            </Link>
             <a
               href="#contact"
               className="rounded-[0.125rem] border border-[#e7c185]/40 px-10 py-4 text-xs font-semibold uppercase tracking-[0.1em] text-[#e7c185] hover:-translate-y-0.5 hover:bg-[#e7c185]/10"
@@ -149,7 +157,8 @@ export function HomePage() {
         </div>
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 md:grid-cols-3">
           {experiences.map((item) => (
-            <article
+            <Link
+              to={`/collections/${item.collectionSlug}`}
               key={item.title}
               className={`group relative overflow-hidden rounded-[0.35rem] border border-border/70 bg-background shadow-[0_16px_35px_rgba(19,33,29,0.05)] ${item.className}`}
             >
@@ -163,7 +172,7 @@ export function HomePage() {
                 <h3 className="font-display text-[28px] leading-[1.3] text-white">{item.title}</h3>
                 <p className="mt-2 max-w-[22ch] text-base leading-[1.6] text-white/84">{item.description}</p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>
@@ -287,53 +296,7 @@ export function HomePage() {
             </div>
           </div>
 
-          <form className="luxury-panel space-y-8 rounded-[0.5rem] p-6 md:p-12">
-            <div className="space-y-2.5">
-              <label className="text-xs font-semibold uppercase tracking-[0.1em] text-outline">Name</label>
-              <input
-                type="text"
-                className="w-full border-0 border-b border-border bg-transparent px-0 py-3 text-base text-primary focus:border-[#c8a46b] focus:outline-none"
-              />
-            </div>
-            <div className="space-y-2.5">
-              <label className="text-xs font-semibold uppercase tracking-[0.1em] text-outline">Company</label>
-              <input
-                type="text"
-                className="w-full border-0 border-b border-border bg-transparent px-0 py-3 text-base text-primary focus:border-[#c8a46b] focus:outline-none"
-              />
-            </div>
-            <div className="grid gap-8 md:grid-cols-2">
-              <div className="space-y-2.5">
-                <label className="text-xs font-semibold uppercase tracking-[0.1em] text-outline">Email</label>
-                <input
-                  type="email"
-                  className="w-full border-0 border-b border-border bg-transparent px-0 py-3 text-base text-primary focus:border-[#c8a46b] focus:outline-none"
-                />
-              </div>
-              <div className="space-y-2.5">
-                <label className="text-xs font-semibold uppercase tracking-[0.1em] text-outline">Volume</label>
-                <input
-                  type="text"
-                  className="w-full border-0 border-b border-border bg-transparent px-0 py-3 text-base text-primary focus:border-[#c8a46b] focus:outline-none"
-                />
-              </div>
-            </div>
-            <div className="space-y-2.5">
-              <label className="text-xs font-semibold uppercase tracking-[0.1em] text-outline">
-                Tell us about your requirement
-              </label>
-              <textarea
-                rows={4}
-                className="w-full resize-none border-0 border-b border-border bg-transparent px-0 py-3 text-base text-primary focus:border-[#c8a46b] focus:outline-none"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full rounded-[0.2rem] bg-primary px-6 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-[0_18px_35px_rgba(19,33,29,0.14)] hover:-translate-y-0.5 hover:bg-[#24332f]"
-            >
-              Send Inquiry
-            </button>
-          </form>
+          <ContactForm />
         </div>
       </section>
 

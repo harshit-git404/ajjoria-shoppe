@@ -56,8 +56,9 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  /* Keeps the sticky header from covering a section reached through a #link. */
+  [id] {
+    scroll-margin-top: 5rem;
   }
 
   * {

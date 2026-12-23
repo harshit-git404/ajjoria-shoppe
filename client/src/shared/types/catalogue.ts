@@ -17,7 +17,7 @@ export interface Product {
   longDescription: string;
   materials: string[];
   features: string[];
-  MOQ: string;
+  minQuantity: number;
   customizable: boolean;
   customizationNote: string;
   tags: string[];

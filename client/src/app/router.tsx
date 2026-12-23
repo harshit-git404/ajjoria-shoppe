@@ -6,11 +6,13 @@ import { AppShell } from '@/layouts/app-shell';
 import { CollectionDetailPage } from '@/pages/catalogue/collection-detail-page';
 import { CollectionsPage } from '@/pages/catalogue/collections-page';
 import { ProductDetailPage } from '@/pages/catalogue/product-detail-page';
+import { ErrorPage, NotFoundPage } from '@/pages/system/error-page';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppShell />,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
@@ -31,6 +33,10 @@ export const router = createBrowserRouter([
       {
         path: 'inquiry',
         element: <InquiryPage />,
+      },
+      {
+        path: '*',
+        element: <NotFoundPage />,
       },
     ],
   },

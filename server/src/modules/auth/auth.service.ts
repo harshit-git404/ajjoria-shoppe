@@ -1,8 +1,22 @@
+import type { User } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
 import { prisma } from '../../config/prisma.js';
 import { ApiError } from '../../lib/api-error.js';
 import { signAccessToken } from '../../lib/jwt.js';
+
+// Only these fields ever leave the server. Listing what is allowed (instead of deleting
+// passwordHash) means a sensitive column added later stays private by default.
+function toPublicUser(user: User) {
+  return {
+    id: user.id,
+    email: user.email,
+    firstName: user.firstName,
+    lastName: user.lastName,
+    role: user.role,
+    createdAt: user.createdAt,
+  };
+}
 
 export async function registerUser(input: {
   email: string;
@@ -29,7 +43,7 @@ export async function registerUser(input: {
   });
 
   return {
-    user,
+    user: toPublicUser(user),
     accessToken: signAccessToken({
       sub: user.id,
       email: user.email,
@@ -54,7 +68,7 @@ export async function loginUser(input: { email: string; password: string }) {
   }
 
   return {
-    user,
+    user: toPublicUser(user),
     accessToken: signAccessToken({
       sub: user.id,
       email: user.email,

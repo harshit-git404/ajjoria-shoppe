@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 
 import { ResponsiveImage } from '@/components/media/responsive-image';
 import { products } from '@/data/products';
+import { contactChannel } from '@/features/contact/contact-channel';
 import { trackCatalogueEvent } from '@/features/analytics/analytics';
 import { useInquiryBasket } from '@/features/inquiry-basket/context/inquiry-basket-context';
-import { createWhatsAppInquiryUrl } from '@/features/inquiry-basket/lib/whatsapp';
+import { createBasketInquiryUrl } from '@/features/inquiry-basket/lib/basket-inquiry';
 
 export function InquiryDrawer() {
   const { clearBasket, closeDrawer, isDrawerOpen, items, removeItem, totalItems, updateQuantity } = useInquiryBasket();
-  const whatsAppUrl = createWhatsAppInquiryUrl(items);
+  const inquiryUrl = createBasketInquiryUrl(items);
 
   useEffect(() => {
     document.body.style.overflow = isDrawerOpen ? 'hidden' : '';
@@ -19,8 +20,24 @@ export function InquiryDrawer() {
     };
   }, [isDrawerOpen]);
 
+  useEffect(() => {
+    if (!isDrawerOpen) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeDrawer();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [closeDrawer, isDrawerOpen]);
+
   return (
-    <div className={isDrawerOpen ? 'pointer-events-auto fixed inset-0 z-[70]' : 'pointer-events-none fixed inset-0 z-[70]'}>
+    // inert: while closed, the off-screen drawer can't be reached with Tab or by screen readers.
+    <div inert={!isDrawerOpen} className={isDrawerOpen ? 'pointer-events-auto fixed inset-0 z-[70]' : 'pointer-events-none fixed inset-0 z-[70]'}>
       <button
         type="button"
         aria-label="Close inquiry drawer"
@@ -84,22 +101,23 @@ export function InquiryDrawer() {
                           <Link to={`/product/${product.slug}`} onClick={closeDrawer} className="font-display text-xl text-primary hover:text-secondary">
                             {product.name}
                           </Link>
-                          <p className="mt-1 text-xs uppercase tracking-[0.14em] text-muted-foreground">{product.MOQ}</p>
+                          <p className="mt-1 text-xs uppercase tracking-[0.14em] text-muted-foreground">Minimum {product.minQuantity} pieces</p>
                         </div>
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center rounded-full border border-border bg-white/80">
                             <button
                               type="button"
-                              onClick={() => updateQuantity(product.slug, item.quantity - 1)}
+                              onClick={() => updateQuantity(product.slug, item.quantity - 5)}
+                              disabled={item.quantity <= product.minQuantity}
                               aria-label={`Decrease quantity for ${product.name}`}
-                              className="flex h-9 w-9 items-center justify-center text-primary"
+                              className="flex h-9 w-9 items-center justify-center text-primary disabled:opacity-30"
                             >
                               <span className="material-symbols-outlined text-[18px]">remove</span>
                             </button>
                             <span className="min-w-8 text-center text-sm font-semibold text-primary">{item.quantity}</span>
                             <button
                               type="button"
-                              onClick={() => updateQuantity(product.slug, item.quantity + 1)}
+                              onClick={() => updateQuantity(product.slug, item.quantity + 5)}
                               aria-label={`Increase quantity for ${product.name}`}
                               className="flex h-9 w-9 items-center justify-center text-primary"
                             >
@@ -126,13 +144,13 @@ export function InquiryDrawer() {
           </div>
           <div className="grid gap-3">
             <a
-              href={whatsAppUrl}
-              target="_blank"
+              href={inquiryUrl}
+              target={contactChannel === 'whatsapp' ? '_blank' : undefined}
               rel="noreferrer"
               onClick={() => trackCatalogueEvent('whatsapp_cta_clicked', { itemCount: totalItems, source: 'inquiry_drawer' })}
               className="rounded-full bg-primary px-5 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-primary-foreground hover:-translate-y-0.5"
             >
-              Discuss on WhatsApp
+              {contactChannel === 'whatsapp' ? 'Discuss on WhatsApp' : 'Discuss by email'}
             </a>
             <button
               type="button"
