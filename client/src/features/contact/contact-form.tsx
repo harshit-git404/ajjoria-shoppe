@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 
 import { contactChannel, contactEmail, openContactUrl } from '@/features/contact/contact-channel';
+import { copyText } from '@/shared/lib/copy-text';
 
 const fieldClass =
   'w-full border-0 border-b border-border bg-transparent px-0 py-3 text-base text-primary focus:border-[#c8a46b] focus:outline-none';
@@ -91,7 +92,7 @@ export function ContactForm({ topics }: { topics?: string[] }) {
           <button
             type="button"
             className="font-semibold text-primary underline"
-            onClick={() => void navigator.clipboard.writeText(sentMessage).then(() => setCopied(true))}
+            onClick={() => void copyText(sentMessage).then(() => setCopied(true))}
           >
             {copied ? 'Copied' : 'Copy message'}
           </button>

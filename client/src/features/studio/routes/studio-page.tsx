@@ -6,6 +6,7 @@ import { collections } from '@/data/collections';
 import { contactChannel, createContactUrl } from '@/features/contact/contact-channel';
 import { useInquiryBasket } from '@/features/inquiry-basket/context/inquiry-basket-context';
 import { createBasketInquiryMessage } from '@/features/inquiry-basket/lib/basket-inquiry';
+import { copyText } from '@/shared/lib/copy-text';
 
 import { StudioControls } from '../components/studio-controls';
 import { StudioViewer } from '../components/studio-viewer';
@@ -151,7 +152,7 @@ function Summary({ config, query, service }: { service: StudioService; config: S
       <div className="grid grid-cols-2 gap-2">
         <button
           type="button"
-          onClick={() => void navigator.clipboard.writeText(`${window.location.origin}${designPath(design)}`).then(() => setCopied(true))}
+          onClick={() => void copyText(`${window.location.origin}${designPath(design)}`).then(() => setCopied(true))}
           className={secondaryButton}
         >
           {copied ? 'Link copied' : 'Copy link'}
