@@ -6,6 +6,7 @@ import { InquiryButton } from '@/components/catalogue/inquiry-button';
 import { ProductCard } from '@/components/catalogue/product-card';
 import { LuxuryDivider } from '@/components/editorial/luxury-divider';
 import { ResponsiveImage } from '@/components/media/responsive-image';
+import { giftDesignPath } from '@/content/catalogue/gift-designs';
 import { getCollectionBySlug } from '@/data/collections';
 import { getProductBySlug, getProductsByCollectionSlug } from '@/data/products';
 import { trackCatalogueEvent } from '@/features/analytics/analytics';
@@ -46,6 +47,12 @@ export function ProductDetailPage() {
             <ResponsiveImage image={heroImage} eager className="h-[520px] w-full object-cover md:h-[680px]" sizes="(min-width: 1024px) 58vw, 100vw" />
           </div>
           <ResponsiveImage image={secondaryImage} className="h-48 w-full rounded-[1.25rem] object-cover md:hidden" sizes="100vw" />
+          <p className="text-sm leading-6 text-muted-foreground">
+            Computer-made illustration. We confirm the exact contents and packaging in your quote.{' '}
+            <Link to={giftDesignPath(product.slug)} className="font-semibold text-primary underline underline-offset-4">
+              Change this box in 3D
+            </Link>
+          </p>
         </motion.div>
 
         <motion.div

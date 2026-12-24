@@ -112,7 +112,7 @@ export default function GiftingScene({ config }: { config: StudioConfig }) {
   );
 
   return (
-    <Stage label="3D preview of your gift box" mood={mood} span={3} view={{ target: [open ? 0.07 : 0, 0.13, 0], direction: [0.42, 0.62, 1], frame: [open ? 0.95 : 0.8, 0.56], azimuth: 1, polar: [0.7, 1.45] }}>
+    <Stage label="3D preview of your gift box" mood={mood} span={3} view={{ target: [open ? 0.07 : 0, 0.13, 0], direction: [0.42, 0.62, 1], frame: [open ? 0.95 : 0.9, open ? 0.56 : 0.66], azimuth: 1, polar: [0.7, 1.45] }}>
       <Box size={[5, 0.06, 3]} position={[0, -0.03, 0.2]} finish="travertine" radius={0} />
       <Box size={[5, 3, 0.05]} position={[0, 1.4, -1.1]} finish="sand" gloss="matte" radius={0} />
 

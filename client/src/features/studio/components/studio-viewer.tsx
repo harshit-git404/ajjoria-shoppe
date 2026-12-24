@@ -14,11 +14,15 @@ function supportsWebGl() {
   }
 }
 
-class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode; onFail: () => void }, { failed: boolean }> {
   state = { failed: false };
 
   static getDerivedStateFromError() {
     return { failed: true };
+  }
+
+  componentDidCatch() {
+    this.props.onFail();
   }
 
   render() {
@@ -26,13 +30,18 @@ class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode
   }
 }
 
-function StillImage({ message, service }: { service: StudioService; message: string }) {
+function StillImage({ message, onRetry, service }: { service: StudioService; message: string; onRetry?: () => void }) {
   return (
     <div className="absolute inset-0">
       <img src={lookImage(service, service.looks[0].id)} alt="" className="h-full w-full object-cover" />
-      <p role="status" className="absolute bottom-5 left-5 rounded-full bg-primary/85 px-4 py-2 text-sm text-white">
-        {message}
-      </p>
+      <div className="absolute inset-x-4 bottom-5 flex flex-wrap items-center gap-2 md:inset-x-5">
+        <p role="status" className="rounded-full bg-primary/85 px-4 py-2 text-sm text-white">{message}</p>
+        {onRetry ? (
+          <button type="button" onClick={onRetry} className="h-11 rounded-full bg-white px-5 text-sm font-semibold text-primary">
+            Reload preview
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -45,9 +54,22 @@ interface ViewerProps {
 
 export function StudioViewer({ config, onChange, service }: ViewerProps) {
   const [canRender] = useState(supportsWebGl);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const frame = useRef<HTMLDivElement>(null);
   const Scene = scenes[service.slug];
   const unavailable = <StillImage service={service} message="Live 3D isn’t available on this device. Your choices still save." />;
+
+  const stopped = (
+    <StillImage
+      service={service}
+      message="The 3D preview stopped. Your choices are safe."
+      onRetry={() => {
+        setFailed(false);
+        setAttempt(attempt + 1);
+      }}
+    />
+  );
 
   function downloadImage() {
     const canvas = frame.current?.querySelector('canvas');
@@ -66,7 +88,7 @@ export function StudioViewer({ config, onChange, service }: ViewerProps) {
   return (
     <div ref={frame} data-studio-frame className="relative h-full w-full overflow-hidden bg-muted">
       {canRender ? (
-        <SceneBoundary key={service.slug} fallback={unavailable}>
+        <SceneBoundary key={attempt} fallback={stopped} onFail={() => setFailed(true)}>
           <Suspense fallback={<StillImage service={service} message="Loading live preview" />}>
             <Scene config={config} />
           </Suspense>
@@ -75,7 +97,7 @@ export function StudioViewer({ config, onChange, service }: ViewerProps) {
         unavailable
       )}
 
-      {canRender ? (
+      {canRender && !failed ? (
         <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 md:inset-x-5 md:top-5">
           <div className="flex flex-wrap gap-2">
             {service.groups

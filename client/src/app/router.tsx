@@ -1,17 +1,16 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 
 import { HomePage } from '@/features/home/routes/home-page';
-import { InquiryPage } from '@/features/inquiry/routes/inquiry-page';
-import { StudioPage } from '@/features/studio/routes/studio-page';
 import { AppShell } from '@/layouts/app-shell';
-import { CollectionDetailPage } from '@/pages/catalogue/collection-detail-page';
-import { ProductDetailPage } from '@/pages/catalogue/product-detail-page';
 import { ErrorPage, NotFoundPage } from '@/pages/system/error-page';
 
+// `lazy` pages download only when someone opens them, so the home page stays small.
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppShell />,
+    // Shown for a moment when a visitor lands directly on a lazy page.
+    HydrateFallback: () => <div className="min-h-screen bg-background" />,
     errorElement: <ErrorPage />,
     children: [
       {
@@ -20,7 +19,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'services/:slug',
-        element: <StudioPage />,
+        lazy: async () => ({ Component: (await import('@/features/studio/routes/studio-page')).StudioPage }),
       },
       {
         path: 'collections',
@@ -29,15 +28,15 @@ export const router = createBrowserRouter([
       },
       {
         path: 'collections/:slug',
-        element: <CollectionDetailPage />,
+        lazy: async () => ({ Component: (await import('@/pages/catalogue/collection-detail-page')).CollectionDetailPage }),
       },
       {
         path: 'product/:slug',
-        element: <ProductDetailPage />,
+        lazy: async () => ({ Component: (await import('@/pages/catalogue/product-detail-page')).ProductDetailPage }),
       },
       {
         path: 'inquiry',
-        element: <InquiryPage />,
+        lazy: async () => ({ Component: (await import('@/features/inquiry/routes/inquiry-page')).InquiryPage }),
       },
       {
         path: '*',

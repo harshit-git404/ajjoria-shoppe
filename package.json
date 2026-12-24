@@ -20,5 +20,9 @@
   },
   "devDependencies": {
     "prettier": "^3.8.3"
+  },
+  "overrides": {
+    "effect": "^3.22.6",
+    "mysql2": "^3.27.0"
   }
 }

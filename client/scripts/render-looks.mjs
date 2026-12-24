@@ -24,6 +24,12 @@ await page.goto(base, { waitUntil: 'domcontentloaded' });
 const jobs = await page.evaluate(async () => {
   const { services } = await import('/src/features/studio/data/services.ts');
   const list = services.flatMap((service) => service.looks.map((look) => ({ name: `${service.slug}-${look.id}`, service: service.slug, config: look.config })));
+  const { giftDesigns } = await import('/src/content/catalogue/gift-designs.ts');
+  for (const [slug, design] of Object.entries(giftDesigns)) {
+    for (const lid of ['open', 'closed']) {
+      list.push({ name: `gift-${slug}-${lid}`, service: 'gifting', config: { ...design, lid } });
+    }
+  }
   const room = services[0].looks[0].config;
   return [...list, { name: 'room-day', service: services[0].slug, config: { ...room, mood: 'day' } }, { name: 'room-evening', service: services[0].slug, config: { ...room, mood: 'evening' } }];
 });

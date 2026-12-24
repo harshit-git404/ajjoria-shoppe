@@ -18,11 +18,15 @@ The chosen options live in the web address, for example `/services/wall-panellin
 
 After changing a scene or a look, retake its sample pictures (needs Playwright): start `npm run dev:client`, then `npm run looks --workspace client`.
 
+The gifting products use the same studio for their pictures. Each box is described in `client/src/content/catalogue/gift-designs.ts`; redo them with `npm run looks --workspace client -- gift-`. They are illustrations, so swap in real product photos when you have them.
+
 ## Where inquiries go
 
 Set `VITE_WHATSAPP_NUMBER` in `client/.env` (digits only, country code first) and rebuild. While it is empty, inquiries open as an email to ajjoria.shoppe@gmail.com. The code is `client/src/features/contact/contact-channel.ts`.
 
 The website does not need the server yet.
+
+The `overrides` in the root `package.json` force patched versions of two packages that Prisma pulls in. Remove them once `npm audit` stays clean without them.
 
 ## Stack
 

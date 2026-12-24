@@ -1,4 +1,4 @@
-import { catalogueImage } from '@/content/catalogue/images';
+import { giftImage } from '@/content/catalogue/images';
 import type { Collection } from '@/shared/types/catalogue';
 
 export const collections: Collection[] = [
@@ -11,14 +11,8 @@ export const collections: Collection[] = [
     narrative:
       'A considered edit for gestures that need weight without excess. Each piece is chosen for presence, restraint, and the quiet confidence expected in senior relationships.',
     tone: 'Measured, ceremonial, and deeply polished.',
-    image: catalogueImage(
-      'https://images.unsplash.com/photo-1517048676732-d65bc937f952',
-      'Executive gifting arrangement for leadership relationships',
-    ),
-    heroImage: catalogueImage(
-      'https://images.unsplash.com/photo-1507679799987-c73779587ccf',
-      'Polished executive setting with refined gifting cues',
-    ),
+    image: giftImage('heritage-tea-cabinet', 'open', 'Illustration of a gift box from Executive Gifting'),
+    heroImage: giftImage('monogram-correspondence-tray', 'open', 'Illustration of a gift box from Executive Gifting'),
     productSlugs: ['heritage-tea-cabinet', 'monogram-correspondence-tray'],
     eyebrow: 'Leadership Edit',
   },
@@ -31,14 +25,8 @@ export const collections: Collection[] = [
     narrative:
       'Built for the moment a person steps into a new chapter. This collection brings together tactile stationery, useful keepsakes, and thoughtful personalisation.',
     tone: 'Welcoming, refined, and human.',
-    image: catalogueImage(
-      'https://images.unsplash.com/photo-1516382799247-87df95d790b7',
-      'Premium desk objects for an employee onboarding gift',
-    ),
-    heroImage: catalogueImage(
-      'https://images.unsplash.com/photo-1521572267360-ee0c2909d518',
-      'Team welcome moment with thoughtful presentation',
-    ),
+    image: giftImage('signature-arrival-box', 'open', 'Illustration of a gift box from Employee Onboarding'),
+    heroImage: giftImage('brass-desk-ritual-set', 'open', 'Illustration of a gift box from Employee Onboarding'),
     productSlugs: ['signature-arrival-box', 'brass-desk-ritual-set'],
     eyebrow: 'Welcome Edit',
   },
@@ -51,14 +39,8 @@ export const collections: Collection[] = [
     narrative:
       'A collection for saying thank you with precision. It favours layered presentation, fine consumables, and keepsakes that feel personal rather than promotional.',
     tone: 'Gracious, polished, and quietly memorable.',
-    image: catalogueImage(
-      'https://images.unsplash.com/photo-1512909006721-3d6018887383',
-      'Elegant client appreciation gifting trunk',
-    ),
-    heroImage: catalogueImage(
-      'https://images.unsplash.com/photo-1513885535751-8b9238bd345a',
-      'Layered premium gift presentation for client appreciation',
-    ),
+    image: giftImage('atelier-appreciation-chest', 'open', 'Illustration of a gift box from Client Appreciation'),
+    heroImage: giftImage('festival-courtesy-trunk', 'open', 'Illustration of a gift box from Client Appreciation'),
     productSlugs: ['atelier-appreciation-chest', 'festival-courtesy-trunk'],
     eyebrow: 'Gratitude Edit',
   },
@@ -71,14 +53,8 @@ export const collections: Collection[] = [
     narrative:
       'Gentle without becoming casual, this edit is built around comfort, sensorial detail, and rituals that communicate care in a sophisticated way.',
     tone: 'Soft, restorative, and composed.',
-    image: catalogueImage(
-      'https://images.unsplash.com/photo-1511988617509-a57c8a288659',
-      'Wellness and culture gifting with botanical elements',
-    ),
-    heroImage: catalogueImage(
-      'https://images.unsplash.com/photo-1515377905703-c4788e51af15',
-      'Soft wellness gifting composition with natural textures',
-    ),
+    image: giftImage('botanical-pause-hamper', 'open', 'Illustration of a gift box from Wellness & Culture'),
+    heroImage: giftImage('linen-serenity-set', 'open', 'Illustration of a gift box from Wellness & Culture'),
     productSlugs: ['botanical-pause-hamper', 'linen-serenity-set'],
     eyebrow: 'Care Edit',
   },
@@ -91,14 +67,8 @@ export const collections: Collection[] = [
     narrative:
       'Designed for brands that want their gestures to feel intentional from object to afterlife. The edit balances natural textures with premium finishing.',
     tone: 'Grounded, modern, and responsible.',
-    image: catalogueImage(
-      'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09',
-      'Sustainable gifting materials with natural paper and greenery',
-    ),
-    heroImage: catalogueImage(
-      'https://images.unsplash.com/photo-1501004318641-b39e6451bec6',
-      'Natural sustainable gifting composition with greenery',
-    ),
+    image: giftImage('seeded-paper-welcome-set', 'open', 'Illustration of a gift box from Sustainable Gifting'),
+    heroImage: giftImage('reclaimed-wood-keepsake-box', 'open', 'Illustration of a gift box from Sustainable Gifting'),
     productSlugs: ['seeded-paper-welcome-set', 'reclaimed-wood-keepsake-box'],
     eyebrow: 'Conscious Edit',
   },

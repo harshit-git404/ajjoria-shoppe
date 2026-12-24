@@ -1,4 +1,4 @@
-import { catalogueImage, catalogueThumb } from '@/content/catalogue/images';
+import { giftImage } from '@/content/catalogue/images';
 import type { Product } from '@/shared/types/catalogue';
 
 export const products: Product[] = [
@@ -22,8 +22,8 @@ export const products: Product[] = [
     featured: true,
     sustainability: 'Reusable rigid box with recyclable paper inserts available on request.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085', 'Heritage tea cabinet presentation'),
-      catalogueThumb('https://images.unsplash.com/photo-1544787219-7f47ccb76574', 'Artisanal tea detail for executive gifting'),
+      giftImage('heritage-tea-cabinet', 'open', 'Illustration of the Heritage Tea Cabinet, open'),
+      giftImage('heritage-tea-cabinet', 'closed', 'Illustration of the Heritage Tea Cabinet, wrapped'),
     ],
     priceLabel: 'From INR 6,900',
   },
@@ -47,8 +47,8 @@ export const products: Product[] = [
     featured: false,
     sustainability: 'Paper stock can be specified as FSC-certified or recycled.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1455390582262-044cdead277a', 'Monogram correspondence tray with premium cards'),
-      catalogueThumb('https://images.unsplash.com/photo-1517842645767-c639042777db', 'Fine paper correspondence detail'),
+      giftImage('monogram-correspondence-tray', 'open', 'Illustration of the Monogram Correspondence Tray, open'),
+      giftImage('monogram-correspondence-tray', 'closed', 'Illustration of the Monogram Correspondence Tray, wrapped'),
     ],
     priceLabel: 'From INR 5,200',
   },
@@ -72,8 +72,8 @@ export const products: Product[] = [
     featured: true,
     sustainability: 'Low-plastic packaging and recycled paper stationery can be configured.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1542291026-7eec264c27ff', 'Signature arrival box for employee onboarding'),
-      catalogueThumb('https://images.unsplash.com/photo-1516382799247-87df95d790b7', 'Desk essentials for new employee welcome'),
+      giftImage('signature-arrival-box', 'open', 'Illustration of the Signature Arrival Box, open'),
+      giftImage('signature-arrival-box', 'closed', 'Illustration of the Signature Arrival Box, wrapped'),
     ],
     priceLabel: 'From INR 3,800',
   },
@@ -97,8 +97,8 @@ export const products: Product[] = [
     featured: false,
     sustainability: 'Reusable desk objects reduce disposable onboarding material.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1516382799247-87df95d790b7', 'Brass desk ritual set with stationery'),
-      catalogueThumb('https://images.unsplash.com/photo-1516321318423-f06f85e504b3', 'Work desk detail with refined accessories'),
+      giftImage('brass-desk-ritual-set', 'open', 'Illustration of the Brass Desk Ritual Set, open'),
+      giftImage('brass-desk-ritual-set', 'closed', 'Illustration of the Brass Desk Ritual Set, wrapped'),
     ],
     priceLabel: 'From INR 4,600',
   },
@@ -122,8 +122,8 @@ export const products: Product[] = [
     featured: true,
     sustainability: 'Reusable chest format with reduced disposable fill options.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1513885535751-8b9238bd345a', 'Atelier appreciation chest with layered gifting'),
-      catalogueThumb('https://images.unsplash.com/photo-1512909006721-3d6018887383', 'Premium client gifting detail'),
+      giftImage('atelier-appreciation-chest', 'open', 'Illustration of the Atelier Appreciation Chest, open'),
+      giftImage('atelier-appreciation-chest', 'closed', 'Illustration of the Atelier Appreciation Chest, wrapped'),
     ],
     priceLabel: 'From INR 7,500',
   },
@@ -147,8 +147,8 @@ export const products: Product[] = [
     featured: false,
     sustainability: 'Reusable trunk with plastic-free outer packaging options.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1512909006721-3d6018887383', 'Festival courtesy trunk for client appreciation'),
-      catalogueThumb('https://images.unsplash.com/photo-1513885535751-8b9238bd345a', 'Festive premium gift presentation'),
+      giftImage('festival-courtesy-trunk', 'open', 'Illustration of the Festival Courtesy Trunk, open'),
+      giftImage('festival-courtesy-trunk', 'closed', 'Illustration of the Festival Courtesy Trunk, wrapped'),
     ],
     priceLabel: 'From INR 5,900',
   },
@@ -172,8 +172,8 @@ export const products: Product[] = [
     featured: true,
     sustainability: 'Natural wrapping and refillable components can be specified.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1511920170033-f8396924c348', 'Botanical pause hamper with wellness details'),
-      catalogueThumb('https://images.unsplash.com/photo-1511988617509-a57c8a288659', 'Botanical wellness gifting detail'),
+      giftImage('botanical-pause-hamper', 'open', 'Illustration of the Botanical Pause Hamper, open'),
+      giftImage('botanical-pause-hamper', 'closed', 'Illustration of the Botanical Pause Hamper, wrapped'),
     ],
     priceLabel: 'From INR 4,900',
   },
@@ -197,8 +197,8 @@ export const products: Product[] = [
     featured: false,
     sustainability: 'Natural textiles and reusable wrap options are available.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1516826957135-700dedea698c', 'Linen serenity set with soft textile details'),
-      catalogueThumb('https://images.unsplash.com/photo-1515377905703-c4788e51af15', 'Wellness textile gifting composition'),
+      giftImage('linen-serenity-set', 'open', 'Illustration of the Linen Serenity Set, open'),
+      giftImage('linen-serenity-set', 'closed', 'Illustration of the Linen Serenity Set, wrapped'),
     ],
     priceLabel: 'From INR 5,600',
   },
@@ -222,8 +222,8 @@ export const products: Product[] = [
     featured: true,
     sustainability: 'Plantable paper goods and recycled packaging are core to this format.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09', 'Seeded paper welcome set with sustainable materials'),
-      catalogueThumb('https://images.unsplash.com/photo-1501004318641-b39e6451bec6', 'Natural sustainable gifting detail'),
+      giftImage('seeded-paper-welcome-set', 'open', 'Illustration of the Seeded Paper Welcome Set, open'),
+      giftImage('seeded-paper-welcome-set', 'closed', 'Illustration of the Seeded Paper Welcome Set, wrapped'),
     ],
     priceLabel: 'From INR 3,400',
   },
@@ -247,8 +247,8 @@ export const products: Product[] = [
     featured: false,
     sustainability: 'Reclaimed wood and recycled paper options support a lower-waste presentation.',
     images: [
-      catalogueImage('https://images.unsplash.com/photo-1501004318641-b39e6451bec6', 'Reclaimed wood keepsake box with natural presentation'),
-      catalogueThumb('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09', 'Sustainable gifting material detail'),
+      giftImage('reclaimed-wood-keepsake-box', 'open', 'Illustration of the Reclaimed Wood Keepsake Box, open'),
+      giftImage('reclaimed-wood-keepsake-box', 'closed', 'Illustration of the Reclaimed Wood Keepsake Box, wrapped'),
     ],
     priceLabel: 'From INR 6,200',
   },
