@@ -17,19 +17,20 @@ interface PanelLayerProps {
   /** Metres. */
   width: number;
   height: number;
+  lens: number | null;
   config: StudioConfig;
   lightSide: number;
 }
 
-function PhotoCamera({ aspect, height, quad, width }: Omit<PanelLayerProps, 'config' | 'lightSide'>) {
+function PhotoCamera({ aspect, height, lens, quad, width }: Omit<PanelLayerProps, 'config' | 'lightSide'>) {
   const camera = useThree((state) => state.camera);
   const size = useThree((state) => state.size);
   const invalidate = useThree((state) => state.invalidate);
 
   useLayoutEffect(() => {
-    matchCamera(camera, quad, aspect, width, height);
+    matchCamera(camera, quad, aspect, width, height, lens);
     invalidate();
-  }, [aspect, camera, height, invalidate, quad, size, width]);
+  }, [aspect, camera, height, invalidate, lens, quad, size, width]);
 
   return null;
 }
@@ -65,7 +66,7 @@ function PhotoHalo({ height, width }: { width: number; height: number }) {
   ));
 }
 
-export default function PanelLayer({ aspect, config, height, lightSide, quad, width }: PanelLayerProps) {
+export default function PanelLayer({ aspect, config, height, lens, lightSide, quad, width }: PanelLayerProps) {
   const glossy = config.material === 'pvc' || config.material === 'stone';
 
   return (
@@ -79,7 +80,7 @@ export default function PanelLayer({ aspect, config, height, lightSide, quad, wi
       aria-hidden
     >
       <ContextGuard />
-      <PhotoCamera quad={quad} aspect={aspect} width={width} height={height} />
+      <PhotoCamera quad={quad} aspect={aspect} width={width} height={height} lens={lens} />
       <hemisphereLight args={['#fffdf9', '#c9beb0', 1]} />
       <directionalLight castShadow color="#fff8ee" intensity={1.9} position={[lightSide * width, height * 1.5, 3]} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.01}>
         <orthographicCamera attach="shadow-camera" args={[-width, width, height, -height, 0.1, 20]} />

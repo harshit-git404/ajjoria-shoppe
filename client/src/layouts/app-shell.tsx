@@ -7,7 +7,7 @@ import { InquiryDrawer } from '@/features/inquiry-basket/components/inquiry-draw
 import { useInquiryBasket } from '@/features/inquiry-basket/context/inquiry-basket-context';
 import { services } from '@/features/studio/data/services';
 
-const links = [...services.map((service) => ({ to: `/services/${service.slug}`, label: service.name })), { to: '/your-wall', label: 'Try on your wall' }];
+const links = [...services.map((service) => ({ to: `/services/${service.slug}`, label: service.name })), { to: '/your-wall', label: 'Use your photo' }];
 
 function Brand() {
   return (

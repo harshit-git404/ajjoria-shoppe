@@ -27,7 +27,11 @@ export const router = createRouter([
       },
       {
         path: 'your-wall',
-        lazy: async () => ({ Component: (await import('@/features/your-wall/routes/your-wall-page')).YourWallPage }),
+        lazy: async () => ({ Component: (await import('@/features/photo-studio/routes/photo-studio-page')).YourWallPage }),
+      },
+      {
+        path: 'your-ceiling',
+        lazy: async () => ({ Component: (await import('@/features/photo-studio/routes/photo-studio-page')).YourCeilingPage }),
       },
       {
         path: 'collections',

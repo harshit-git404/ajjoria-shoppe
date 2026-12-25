@@ -6,6 +6,7 @@ import { collections } from '@/data/collections';
 import { contactChannel, createContactUrl } from '@/features/contact/contact-channel';
 import { useInquiryBasket } from '@/features/inquiry-basket/context/inquiry-basket-context';
 import { createBasketInquiryMessage } from '@/features/inquiry-basket/lib/basket-inquiry';
+import { ContractorWork } from '@/features/work/contractor-work';
 import { isPreview } from '@/shared/config/env';
 import { copyText } from '@/shared/lib/copy-text';
 
@@ -84,6 +85,7 @@ function Studio({ service }: { service: StudioService }) {
       ) : null}
 
       <MaterialTable service={service} />
+      <ContractorWork service={service.slug} />
       <Closing service={service} />
     </div>
   );
@@ -114,6 +116,9 @@ function LookStrip({ onPick, query, service }: { service: StudioService; query: 
     </div>
   );
 }
+
+/** Services that can also be tried on the visitor's own photo. */
+const photoTools: Partial<Record<StudioService['slug'], string>> = { 'wall-panelling': '/your-wall', 'false-ceiling': '/your-ceiling' };
 
 function Summary({ config, query, service }: { service: StudioService; config: StudioConfig; query: string }) {
   const { designs, openDrawer, saveDesign } = useInquiryBasket();
@@ -169,9 +174,9 @@ function Summary({ config, query, service }: { service: StudioService; config: S
           Get a quote
         </a>
       </div>
-      {service.slug === 'wall-panelling' ? (
-        <Link to={`/your-wall?${query}`} className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
-          See this on a photo of your wall
+      {photoTools[service.slug] ? (
+        <Link to={`${photoTools[service.slug]}?${query}`} className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
+          See this on a photo of your room
         </Link>
       ) : null}
     </div>

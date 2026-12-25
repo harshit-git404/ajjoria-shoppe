@@ -1,5 +1,5 @@
 import type { Quad } from './perspective';
-import { insideQuad, type Pixels } from './wall-mask';
+import type { Pixels } from './wall-mask';
 
 function toCanvas(width: number, height: number, data: Uint8ClampedArray<ArrayBuffer>) {
   const canvas = document.createElement('canvas');
@@ -38,11 +38,27 @@ export function drawCutout(target: HTMLCanvasElement, photo: HTMLCanvasElement, 
   context.drawImage(photo, 0, 0);
 }
 
+/** Turns a daylight photo into the same room after dark, lit warmly from the ceiling edge at height `top`. */
+export function drawEvening(target: HTMLCanvasElement, photo: HTMLCanvasElement, top: number, glow: boolean) {
+  target.width = photo.width;
+  target.height = photo.height;
+  const context = target.getContext('2d')!;
+  context.drawImage(photo, 0, 0);
+  const start = Math.min(0.9, Math.max(0, top)) * photo.height;
+  const light = context.createLinearGradient(0, start, 0, start + photo.height * 0.6);
+  light.addColorStop(0, glow ? '#e6c4a0' : '#8f8074');
+  light.addColorStop(0.35, glow ? '#a38a74' : '#7a6d63');
+  light.addColorStop(1, '#5a5049');
+  context.globalCompositeOperation = 'multiply';
+  context.fillStyle = light;
+  context.fillRect(0, 0, photo.width, photo.height);
+}
+
 /**
  * The light and shadow of the real wall, as a grey layer to multiply over the new one.
  * This is what makes the panel look as if it is standing in that room.
  */
-export function drawShading(target: HTMLCanvasElement, wall: Uint8Array, quad: Quad, { height, rgb, width }: Pixels) {
+export function drawShading(target: HTMLCanvasElement, wall: Uint8Array, inside: Uint8Array, regions: Quad[], { height, rgb, width }: Pixels) {
   const size = width * height;
   const values = new Float32Array(size);
   const weights = new Float32Array(size);
@@ -50,11 +66,11 @@ export function drawShading(target: HTMLCanvasElement, wall: Uint8Array, quad: Q
   const tint = [0, 0, 0];
 
   for (let index = 0; index < size; index += 1) {
-    if (!wall[index]) continue;
+    if (!wall[index] || !inside[index]) continue;
     const [r, g, b] = [rgb[index * 4], rgb[index * 4 + 1], rgb[index * 4 + 2]];
     values[index] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
     weights[index] = 1;
-    if (index % 5 === 0 && insideQuad(quad, (index % width) / width, Math.floor(index / width) / height)) {
+    if (index % 5 === 0) {
       samples.push(values[index]);
       tint[0] += r;
       tint[1] += g;
@@ -74,13 +90,14 @@ export function drawShading(target: HTMLCanvasElement, wall: Uint8Array, quad: Q
   const patterned = roughness(values, weights, width, height) > 0.012;
   const radius = patterned ? 16 : 3;
   const [near, nearWeight] = [blur(values, width, height, radius), blur(weights, width, height, radius)];
-  // The widest fills in behind the furniture.
+  // The wider two fill in behind the furniture.
+  const [mid, midWeight] = [blur(values, width, height, 14), blur(weights, width, height, 14)];
   const [wide, wideWeight] = [blur(values, width, height, 40), blur(weights, width, height, 40)];
   const data = new Uint8ClampedArray(size * 4);
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const index = y * width + x;
-      const light = nearWeight[index] > 0.25 ? near[index] / nearWeight[index] : wideWeight[index] > 0.01 ? wide[index] / wideWeight[index] : bright;
+      const light = nearWeight[index] > 0.25 ? near[index] / nearWeight[index] : midWeight[index] > 0.05 ? mid[index] / midWeight[index] : wideWeight[index] > 0.01 ? wide[index] / wideWeight[index] : bright;
       const shade = Math.min(1.06, Math.max(0.25, light / bright)) * exposure;
       cast.forEach((channel, offset) => {
         data[index * 4 + offset] = shade * channel * 255;
@@ -93,7 +110,11 @@ export function drawShading(target: HTMLCanvasElement, wall: Uint8Array, quad: Q
   target.height = height;
   const context = target.getContext('2d')!;
   context.beginPath();
-  quad.forEach((corner) => context.lineTo(corner.x * width, corner.y * height));
+  for (const [start, ...rest] of regions) {
+    context.moveTo(start.x * width, start.y * height);
+    rest.forEach((corner) => context.lineTo(corner.x * width, corner.y * height));
+    context.closePath();
+  }
   context.clip();
   context.drawImage(toCanvas(width, height, data), 0, 0);
 }
@@ -131,14 +152,14 @@ function blur(source: Float32Array, width: number, height: number, radius: numbe
 }
 
 /** Flattens the stack of layers into one picture to share. */
-export function composePicture(photo: HTMLCanvasElement, panel: HTMLCanvasElement, shading: HTMLCanvasElement, cutout: HTMLCanvasElement, caption: string) {
+export function composePicture(base: HTMLCanvasElement, panel: HTMLCanvasElement, shading: HTMLCanvasElement, cutout: HTMLCanvasElement, caption: string) {
   const canvas = document.createElement('canvas');
-  canvas.width = photo.width;
-  canvas.height = photo.height;
+  canvas.width = base.width;
+  canvas.height = base.height;
   const context = canvas.getContext('2d')!;
   const paint = (layer: HTMLCanvasElement) => context.drawImage(layer, 0, 0, canvas.width, canvas.height);
   context.imageSmoothingQuality = 'high';
-  paint(photo);
+  paint(base);
   paint(panel);
   context.globalCompositeOperation = 'multiply';
   paint(shading);
@@ -162,10 +183,10 @@ export function composePicture(photo: HTMLCanvasElement, panel: HTMLCanvasElemen
 }
 
 /** Gold over everything we think stands in front of the wall, so mistakes are easy to spot. */
-export function drawKeptTint(target: HTMLCanvasElement, wall: Uint8Array, quad: Quad, { height, width }: Pixels) {
+export function drawKeptTint(target: HTMLCanvasElement, wall: Uint8Array, inside: Uint8Array | null, { height, width }: Pixels) {
   const data = new Uint8ClampedArray(width * height * 4);
   for (let index = 0; index < width * height; index += 1) {
-    if (!wall[index] && insideQuad(quad, (index % width) / width, Math.floor(index / width) / height)) data.set([231, 193, 133, 150], index * 4);
+    if (!wall[index] && (!inside || inside[index])) data.set([231, 193, 133, 150], index * 4);
   }
   target.width = width;
   target.height = height;

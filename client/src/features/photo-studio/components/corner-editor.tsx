@@ -3,7 +3,10 @@ import type { KeyboardEvent, PointerEvent } from 'react';
 
 import { isUsable, type Point, type Quad } from '../lib/perspective';
 
-const names = ['Top left', 'Top right', 'Bottom right', 'Bottom left'];
+const names = {
+  wall: ['Top left corner of the wall', 'Top right corner of the wall', 'Bottom right corner of the wall', 'Bottom left corner of the wall'],
+  ceiling: ['Left edge of the ceiling', 'Right edge of the ceiling', 'Far right corner of the ceiling', 'Far left corner of the ceiling'],
+};
 /** Small rooms rarely fit in one photo, so a corner may sit a little outside it. */
 const clamp = (value: number) => Math.min(1.15, Math.max(-0.15, value));
 
@@ -39,7 +42,7 @@ function Loupe({ photo, point }: { photo: HTMLCanvasElement; point: Point }) {
   );
 }
 
-export function CornerEditor({ onChange, photo, quad }: { photo: HTMLCanvasElement; quad: Quad; onChange: (quad: Quad) => void }) {
+export function CornerEditor({ kind, onChange, photo, quad }: { kind: 'wall' | 'ceiling'; photo: HTMLCanvasElement; quad: Quad; onChange: (quad: Quad) => void }) {
   const frame = useRef<HTMLDivElement>(null);
   const grab = useRef<Point>({ x: 0, y: 0 });
   const [active, setActive] = useState<number | null>(null);
@@ -73,9 +76,9 @@ export function CornerEditor({ onChange, photo, quad }: { photo: HTMLCanvasEleme
       </svg>
       {quad.map((corner, index) => (
         <button
-          key={names[index]}
+          key={names[kind][index]}
           type="button"
-          aria-label={`${names[index]} corner of the wall. Drag it, or use the arrow keys.`}
+          aria-label={`${names[kind][index]}. Drag it, or use the arrow keys.`}
           onKeyDown={(event) => handleKey(event, index)}
           onPointerDown={(event) => {
             const at = locate(event);

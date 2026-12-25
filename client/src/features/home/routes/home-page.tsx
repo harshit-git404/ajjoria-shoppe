@@ -4,6 +4,7 @@ import { ContactForm } from '@/features/contact/contact-form';
 import { contactEmail, createContactUrl, whatsappLabel } from '@/features/contact/contact-channel';
 import { DayEvening } from '@/features/home/components/day-evening';
 import { RoomHero } from '@/features/home/components/room-hero';
+import { ContractorWork } from '@/features/work/contractor-work';
 import { lookImage, services } from '@/features/studio/data/services';
 
 const steps = [
@@ -51,9 +52,14 @@ export function HomePage() {
           <div className="space-y-6">
             <h2 className="section-heading text-balance">Now try it on your own wall.</h2>
             <p className="max-w-md text-base leading-7 text-white/80">Take a photo of your room and see real 3D panels on your wall, behind your sofa, in your light. The photo stays on your phone.</p>
-            <Link to="/your-wall" className="inline-flex rounded-full bg-[#e7c185] px-7 py-4 text-sm font-semibold text-[#281900] hover:bg-[#edd09d]">
-              Try it on your wall
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/your-wall" className="rounded-full bg-[#e7c185] px-7 py-4 text-sm font-semibold text-[#281900] hover:bg-[#edd09d]">
+                Try it on your wall
+              </Link>
+              <Link to="/your-ceiling" className="rounded-full border border-white/35 px-7 py-4 text-sm font-semibold text-white hover:bg-white/10">
+                Or your ceiling
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -81,6 +87,8 @@ export function HomePage() {
           ))}
         </ol>
       </section>
+
+      <ContractorWork />
 
       <section id="contact" className="hero-gradient">
         <div className="container-luxury grid items-start gap-12 py-20 md:grid-cols-[0.8fr_1.2fr] md:py-28">

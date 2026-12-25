@@ -9,6 +9,8 @@ export interface PhotoAnalysis {
   height: number;
   /** 1 where the pixel is wall, 0 where something stands in front of it. */
   wall: Uint8Array;
+  /** 1 for every pixel inside the marked surface. */
+  inside: Uint8Array;
   /** True when the wall was too patterned to separate, so everything inside the corners counts as wall. */
   unsure: boolean;
   /** Which side the daylight comes from: -1 left, 1 right. */
@@ -58,12 +60,16 @@ export function insideQuad(quad: Quad, x: number, y: number) {
   });
 }
 
-export function analyseWall({ height, lab, width }: Pixels, quad: Quad): PhotoAnalysis {
+/**
+ * `hangs`: the new design hangs in front of what is around it, like a ceiling with a chandelier.
+ * Then everything outside the corners may be covered too, except objects that reach in from the marked area.
+ */
+export function analyseWall({ height, lab, width }: Pixels, quad: Quad, hangs = false): PhotoAnalysis {
   const count = width * height;
   const inside = new Uint8Array(count);
   const bins = new Map<number, number>();
-  const top = Math.min(quad[0].y, quad[1].y);
-  const bottom = Math.max(quad[2].y, quad[3].y);
+  const top = Math.max(0, Math.min(quad[0].y, quad[1].y));
+  const bottom = Math.min(1, Math.max(quad[2].y, quad[3].y));
   let area = 0;
 
   // The wall is the most common colour in the upper part of the marked area, where furniture rarely reaches.
@@ -127,7 +133,31 @@ export function analyseWall({ height, lab, width }: Pixels, quad: Quad): PhotoAn
     trimBorder(wall, width, height, quad);
   }
 
-  return { width, height, wall, unsure, lightSide: brighterSide(lab, wall, inside, width) };
+  const lightSide = brighterSide(lab, wall, inside, width);
+  if (hangs) openOutside(wall, inside, lab, width, height);
+  return { width, height, wall, inside, unsure, lightSide };
+}
+
+/** A fan can overlap both the ceiling and the wall behind it. Follow its colour out of the marked area so it stays whole. */
+function openOutside(wall: Uint8Array, inside: Uint8Array, lab: Float32Array, width: number, height: number) {
+  const queue: { index: number; from: number }[] = [];
+  const kept = new Uint8Array(wall.length);
+  for (let index = 0; index < wall.length; index += 1) {
+    if (inside[index] && !wall[index]) queue.push({ index, from: index });
+  }
+  for (let head = 0; head < queue.length; head += 1) {
+    const { from, index } = queue[head];
+    const x = index % width;
+    for (const next of [x > 0 ? index - 1 : -1, x < width - 1 ? index + 1 : -1, index - width, index + width]) {
+      if (next < 0 || next >= width * height || inside[next] || kept[next]) continue;
+      const gap = Math.hypot(lab[next * 3] - lab[from * 3], lab[next * 3 + 1] - lab[from * 3 + 1], lab[next * 3 + 2] - lab[from * 3 + 2]);
+      if (gap < 12) {
+        kept[next] = 1;
+        queue.push({ index: next, from });
+      }
+    }
+  }
+  for (let index = 0; index < wall.length; index += 1) if (!inside[index]) wall[index] = kept[index] ? 0 : 1;
 }
 
 /** Where colour changes sharply within a few pixels. Shadows on a wall change slowly, objects don't. */

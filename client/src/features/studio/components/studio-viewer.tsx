@@ -7,6 +7,7 @@ import { lookImage } from '../data/services';
 import type { StudioConfig, StudioService } from '../data/types';
 import { scenes } from '../scenes';
 import { SceneBoundary } from './scene-boundary';
+import { ViewerToggle } from './viewer-toggle';
 import { supportsWebGl } from './web-gl';
 
 function StillImage({ message, onRetry, service }: { service: StudioService; message: string; onRetry?: () => void }) {
@@ -82,20 +83,7 @@ export function StudioViewer({ config, onChange, service }: ViewerProps) {
             {service.groups
               .filter((group) => viewerGroups.includes(group.id))
               .map((group) => (
-                <div key={group.id} role="radiogroup" aria-label={group.label} className="pointer-events-auto flex rounded-full bg-background/92 p-1 shadow-[0_8px_24px_rgba(19,33,29,0.14)]">
-                  {group.options(config).map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={config[group.id] === option.id}
-                      onClick={() => onChange(group.id, option.id)}
-                      className={`h-9 rounded-full px-4 text-sm font-semibold ${config[group.id] === option.id ? 'bg-primary text-primary-foreground' : 'text-primary'}`}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
+                <ViewerToggle key={group.id} group={group} config={config} onChange={onChange} />
               ))}
           </div>
           {isPreview ? null : (

@@ -20,15 +20,19 @@ After changing a scene or a look, retake its sample pictures (needs Playwright):
 
 The gifting products use the same studio for their pictures. Each box is described in `client/src/content/catalogue/gift-designs.ts`; redo them with `npm run looks --workspace client -- gift-`. They are illustrations, so swap in real product photos when you have them.
 
-## How "Try on your wall" works
+## How "Use your photo" works
 
-`client/src/features/your-wall/` puts live 3D panels on a photo of the customer's own wall. The photo stays in the browser; nothing is uploaded.
+`client/src/features/photo-studio/` puts live 3D wall panels or a false ceiling on the customer's own photo. The photo stays in the browser; nothing is uploaded. `surfaces.ts` holds what differs between a wall and a ceiling.
 
-1. **Mark wall.** The visitor drags four dots to the wall's corners. `lib/perspective.ts` uses them to work out where the camera stood, and gives the 3D camera the same position and lens.
-2. **Find the furniture.** `lib/wall-mask.ts` fills the wall colour outwards until it meets an outline. What it can't reach is furniture, and stays in front. The Touch up step fixes mistakes by hand.
-3. **Stack the layers.** Photo, then 3D panel, then the real wall's light and shadow, then the cut-out furniture (`lib/layers.ts`).
+1. **Mark it.** The visitor drags four dots. From them the code works out where the camera stood, and gives the 3D camera the same position and lens. A wall uses its four corners (`lib/perspective.ts`). A ceiling's near corners are never in the photo, so it uses the far edge and the two side lines instead (`lib/ceiling-view.ts`). If the photo's hidden notes name the lens, `lib/photo-lens.ts` reads it.
+2. **Find what is in front.** `lib/wall-mask.ts` fills the surface colour outwards until it meets an outline. What it can't reach is furniture or a fan, and stays in front. The Touch up step fixes mistakes by hand.
+3. **Stack the layers.** Photo, then 3D design, then the room's real light and shadow, then the cut-out objects (`lib/layers.ts`). Ceilings also have an evening view, which darkens the photo.
 
-It struggles with busy wallpaper, furniture the same colour as the wall, and walls that are mostly hidden. The sample room is a render from our own studio, not a customer's home.
+It struggles with busy wallpaper, objects the same colour as the surface (a white fan on a white ceiling), and surfaces that are mostly hidden. Ceiling photos need both far corners, taken facing the wall. The sample rooms are renders from our own studio, not customers' homes.
+
+## Adding contractors' work and reviews
+
+Edit `client/src/content/work.ts` and put the photos and videos in `client/public/work/`. The file explains each step. The section appears on the home page and on the matching service page as soon as there is one entry, and stays hidden until then. Every entry names the contractor and needs `permission: true`, which means you have a written yes.
 
 ## Where inquiries go
 

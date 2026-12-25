@@ -51,16 +51,23 @@ function homography(quad: Quad, aspect: number): [Vec, Vec, Vec] | null {
   return h && h.every(Number.isFinite) ? [[h[0], h[3], h[6]], [h[1], h[4], h[7]], [h[2], h[5], 1]] : null;
 }
 
+/** Phones write the lens into the photo, as its 35mm film equivalent. Without it, assume a normal phone camera. */
+export function lensFrom35mm(lens: number | null, aspect: number) {
+  // 35mm film is 43.27mm corner to corner. Photo units: the picture is 2 tall.
+  return lens ? (lens / 43.27) * 2 * Math.hypot(1, aspect) : Math.max(aspect, 1) * 2 * 0.76;
+}
+
 /**
  * The lens, worked out from how strongly the wall tapers. A wall seen straight on gives no clue,
  * so then assume a normal phone camera.
  */
-function focalLength([a, b]: [Vec, Vec, Vec], aspect: number) {
+function focalLength([a, b]: [Vec, Vec, Vec], aspect: number, lens: number | null) {
+  if (lens) return lensFrom35mm(lens, aspect);
   const longSide = Math.max(aspect, 1) * 2;
   const clue = a[2] * b[2];
   const squared = -(a[0] * b[0] + a[1] * b[1]) / clue;
   const reliable = Math.abs(clue) > 0.02 && squared > (longSide * 0.45) ** 2 && squared < (longSide * 1.6) ** 2;
-  return reliable ? Math.sqrt(squared) : longSide * 0.76;
+  return reliable ? Math.sqrt(squared) : lensFrom35mm(null, aspect);
 }
 
 /** The corners must form a simple, un-crossed shape that is not almost a line. */
@@ -73,10 +80,10 @@ export function isUsable(quad: Quad) {
 }
 
 /** How wide the wall really is compared with its height, with the slant of the photo removed. */
-export function wallProportion(quad: Quad, aspect: number) {
+export function wallProportion(quad: Quad, aspect: number, lens: number | null) {
   const h = homography(quad, aspect);
   if (!h) return null;
-  const f = focalLength(h, aspect);
+  const f = focalLength(h, aspect, lens);
   const length = ([x, y, w]: Vec) => Math.hypot(x / f, y / f, w);
   return length(h[0]) / length(h[1]);
 }
@@ -85,14 +92,14 @@ export function wallProportion(quad: Quad, aspect: number) {
  * Finds where the photographer stood, and gives the 3D camera the same position and lens.
  * Wall space is in metres: x along the wall from its middle, y up from its foot, z into the room.
  */
-export function matchCamera(camera: THREE.Camera, quad: Quad, aspect: number, width: number, height: number) {
+export function matchCamera(camera: THREE.Camera, quad: Quad, aspect: number, width: number, height: number, lens: number | null) {
   const unit = homography(quad, aspect);
   if (!unit) return false;
 
   const a = unit[0].map((value) => value / width) as Vec;
   const b = unit[1].map((value) => value / height) as Vec;
   const c = unit[2].map((value, index) => value + unit[0][index] / 2) as Vec;
-  const f = focalLength(unit, aspect);
+  const f = focalLength(unit, aspect, lens);
   const toView = ([x, y, w]: Vec) => new THREE.Vector3(x / f, y / f, -w);
 
   const right = toView(a);
