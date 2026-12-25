@@ -6,6 +6,7 @@ import { collections } from '@/data/collections';
 import { contactChannel, createContactUrl } from '@/features/contact/contact-channel';
 import { useInquiryBasket } from '@/features/inquiry-basket/context/inquiry-basket-context';
 import { createBasketInquiryMessage } from '@/features/inquiry-basket/lib/basket-inquiry';
+import { isPreview } from '@/shared/config/env';
 import { copyText } from '@/shared/lib/copy-text';
 
 import { StudioControls } from '../components/studio-controls';
@@ -50,23 +51,23 @@ function Studio({ service }: { service: StudioService }) {
         <p className="max-w-xl text-base leading-7 text-muted-foreground md:justify-self-end">{service.intro}</p>
       </section>
 
-      <section aria-label={`${service.name} designer`} className="mx-auto max-w-[1600px] md:px-8">
-        <div className="md:grid md:h-[calc(100dvh-6.5rem)] md:min-h-[620px] md:grid-cols-[minmax(0,1fr)_380px] md:overflow-hidden md:rounded-[1.25rem] md:border md:border-border md:shadow-[0_30px_90px_rgba(19,33,29,0.1)]">
-          <div className="contents md:flex md:min-h-0 md:min-w-0 md:flex-col">
+      <section aria-label={`${service.name} designer`} className="mx-auto max-w-[1600px] lg:px-8">
+        <div className="lg:grid lg:h-[calc(100dvh-6.5rem)] lg:max-h-[900px] lg:min-h-[620px] lg:grid-cols-[minmax(0,1fr)_380px] lg:overflow-hidden lg:rounded-[1.25rem] lg:border lg:border-border lg:shadow-[0_30px_90px_rgba(19,33,29,0.1)]">
+          <div className="contents lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col">
             {/* On phones the preview sticks under the header, so it stays visible while choosing options below it. */}
-            <div className="sticky top-[68px] z-20 h-[44dvh] md:static md:h-auto md:min-h-0 md:flex-1">
+            <div className="sticky top-[68px] z-20 h-[44dvh] lg:static lg:h-auto lg:min-h-0 lg:flex-1">
               <StudioViewer service={service} config={config} onChange={change} />
             </div>
             <LookStrip service={service} query={query} onPick={apply} />
           </div>
-          <aside className="flex min-h-0 flex-col border-t border-border bg-background md:border-l md:border-t-0">
-            <div className="md:min-h-0 md:flex-1 md:overflow-y-auto">
+          <aside className="flex min-h-0 flex-col border-t border-border bg-background lg:border-l lg:border-t-0">
+            <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
               <StudioControls service={service} config={config} onChange={change} />
             </div>
             <Summary key={query} service={service} config={config} query={query} />
           </aside>
         </div>
-        <p className="px-4 pt-3 text-sm text-muted-foreground md:px-0">
+        <p className="px-4 pt-3 text-sm text-muted-foreground lg:px-0">
           Previews are computer-made to help you choose. Real materials vary, so check samples before you decide.
         </p>
       </section>
@@ -149,14 +150,16 @@ function Summary({ config, query, service }: { service: StudioService; config: S
       >
         {saved ? 'View my project' : 'Add to my project'}
       </button>
-      <div className="grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          onClick={() => void copyText(`${window.location.origin}${designPath(design)}`).then(() => setCopied(true))}
-          className={secondaryButton}
-        >
-          {copied ? 'Link copied' : 'Copy link'}
-        </button>
+      <div className={isPreview ? 'grid' : 'grid grid-cols-2 gap-2'}>
+        {isPreview ? null : (
+          <button
+            type="button"
+            onClick={() => void copyText(`${window.location.origin}${designPath(design)}`).then(() => setCopied(true))}
+            className={secondaryButton}
+          >
+            {copied ? 'Link copied' : 'Copy link'}
+          </button>
+        )}
         <a
           href={createContactUrl(createBasketInquiryMessage([], [design]), `${service.name} quote`)}
           target={contactChannel === 'whatsapp' ? '_blank' : undefined}

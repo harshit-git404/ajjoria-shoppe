@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { ContactForm } from '@/features/contact/contact-form';
-import { contactEmail } from '@/features/contact/contact-channel';
+import { contactEmail, createContactUrl, whatsappLabel } from '@/features/contact/contact-channel';
 import { DayEvening } from '@/features/home/components/day-evening';
 import { RoomHero } from '@/features/home/components/room-hero';
 import { lookImage, services } from '@/features/studio/data/services';
@@ -74,7 +74,12 @@ export function HomePage() {
           <div className="space-y-6 text-white">
             <h2 className="section-heading">Tell us about your home.</h2>
             <p className="text-base leading-7 text-white/80">A rough idea is enough. Mention your city, which rooms, and when you’d like to start.</p>
-            <a href={`mailto:${contactEmail}`} className="inline-block text-base text-[#e7c185] underline underline-offset-4">
+            {whatsappLabel ? (
+              <a href={createContactUrl('Hello Ajjoria, I would like to know more.')} target="_blank" rel="noreferrer" className="block w-fit text-xl text-[#e7c185] underline underline-offset-4">
+                WhatsApp {whatsappLabel}
+              </a>
+            ) : null}
+            <a href={`mailto:${contactEmail}`} className="block w-fit text-base text-[#e7c185] underline underline-offset-4">
               {contactEmail}
             </a>
             <p className="text-base text-white/80">Dehradun, India</p>

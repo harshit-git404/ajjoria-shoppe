@@ -22,7 +22,7 @@ The gifting products use the same studio for their pictures. Each box is describ
 
 ## Where inquiries go
 
-Set `VITE_WHATSAPP_NUMBER` in `client/.env` (digits only, country code first) and rebuild. While it is empty, inquiries open as an email to ajjoria.shoppe@gmail.com. The code is `client/src/features/contact/contact-channel.ts`.
+Inquiries open WhatsApp on the owner's number, set in `client/src/shared/config/env.ts`. To change it, set `VITE_WHATSAPP_NUMBER` in `client/.env` (digits only, country code first) and rebuild. If it is empty, inquiries open as an email to ajjoria.shoppe@gmail.com. The code is `client/src/features/contact/contact-channel.ts`.
 
 The website does not need the server yet.
 

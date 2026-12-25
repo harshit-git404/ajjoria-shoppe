@@ -1,11 +1,15 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createBrowserRouter, createMemoryRouter, Navigate } from 'react-router-dom';
 
 import { HomePage } from '@/features/home/routes/home-page';
 import { AppShell } from '@/layouts/app-shell';
 import { ErrorPage, NotFoundPage } from '@/pages/system/error-page';
+import { isPreview } from '@/shared/config/env';
+
+// The preview link has one fixed address, so there the current page is kept in memory instead.
+const createRouter = isPreview ? createMemoryRouter : createBrowserRouter;
 
 // `lazy` pages download only when someone opens them, so the home page stays small.
-export const router = createBrowserRouter([
+export const router = createRouter([
   {
     path: '/',
     element: <AppShell />,

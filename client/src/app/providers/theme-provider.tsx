@@ -11,8 +11,12 @@ function getSystemTheme() {
 
 export function ThemeProvider({ children }: PropsWithChildren) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    const storedTheme = window.localStorage.getItem(storageKey) as Theme | null;
-    return storedTheme ?? 'system';
+    try {
+      return (window.localStorage.getItem(storageKey) as Theme | null) ?? 'system';
+    } catch {
+      // Some browsers block storage completely. The site must still open.
+      return 'system';
+    }
   });
 
   const resolvedTheme = theme === 'system' ? getSystemTheme() : theme;
@@ -23,12 +27,15 @@ export function ThemeProvider({ children }: PropsWithChildren) {
   }, [resolvedTheme]);
 
   useEffect(() => {
-    if (theme === 'system') {
-      window.localStorage.removeItem(storageKey);
-      return;
+    try {
+      if (theme === 'system') {
+        window.localStorage.removeItem(storageKey);
+      } else {
+        window.localStorage.setItem(storageKey, theme);
+      }
+    } catch {
+      // The choice then lasts for this visit only.
     }
-
-    window.localStorage.setItem(storageKey, theme);
   }, [theme]);
 
   useEffect(() => {

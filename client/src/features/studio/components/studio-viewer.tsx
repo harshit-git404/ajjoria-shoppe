@@ -1,6 +1,8 @@
 import { Component, Suspense, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { isPreview } from '@/shared/config/env';
+
 import { viewerGroups } from '../data/options';
 import { lookImage } from '../data/services';
 import type { StudioConfig, StudioService } from '../data/types';
@@ -119,14 +121,16 @@ export function StudioViewer({ config, onChange, service }: ViewerProps) {
                 </div>
               ))}
           </div>
-          <button
-            type="button"
-            onClick={downloadImage}
-            aria-label="Download this view as an image"
-            className="pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-background/92 text-primary shadow-[0_8px_24px_rgba(19,33,29,0.14)] hover:bg-white"
-          >
-            <span aria-hidden className="material-symbols-outlined text-[20px]">download</span>
-          </button>
+          {isPreview ? null : (
+            <button
+              type="button"
+              onClick={downloadImage}
+              aria-label="Download this view as an image"
+              className="pointer-events-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-background/92 text-primary shadow-[0_8px_24px_rgba(19,33,29,0.14)] hover:bg-white"
+            >
+              <span aria-hidden className="material-symbols-outlined text-[20px]">download</span>
+            </button>
+          )}
         </div>
       ) : null}
     </div>

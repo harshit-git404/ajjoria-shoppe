@@ -482,4 +482,4 @@ export function describeConfig(service: StudioService, config: StudioConfig) {
     }));
 }
 
-export const lookImage = (service: StudioService, lookId: string) => `/looks/${service.slug}-${lookId}.webp`;
+export const lookImage = (service: StudioService, lookId: string) => `${import.meta.env.BASE_URL}looks/${service.slug}-${lookId}.webp`;

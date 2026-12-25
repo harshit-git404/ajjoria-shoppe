@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 
 import logoMark from '@/assets/branding/logo.png';
-import { contactEmail } from '@/features/contact/contact-channel';
+import { contactEmail, createContactUrl, whatsappLabel } from '@/features/contact/contact-channel';
 import { InquiryDrawer } from '@/features/inquiry-basket/components/inquiry-drawer';
 import { useInquiryBasket } from '@/features/inquiry-basket/context/inquiry-basket-context';
 import { services } from '@/features/studio/data/services';
@@ -84,6 +84,11 @@ export function AppShell() {
           </nav>
           <div className="grid content-start gap-2.5 text-sm">
             <Link to="/#contact" className="text-primary hover:underline">Contact</Link>
+            {whatsappLabel ? (
+              <a href={createContactUrl('Hello Ajjoria, I would like to know more.')} target="_blank" rel="noreferrer" className="text-primary hover:underline">
+                WhatsApp {whatsappLabel}
+              </a>
+            ) : null}
             <a href={`mailto:${contactEmail}`} className="text-primary hover:underline">{contactEmail}</a>
             <span className="text-muted-foreground">Dehradun, India</span>
           </div>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 
-import { contactChannel, contactEmail, openContactUrl } from '@/features/contact/contact-channel';
+import { contactChannel, contactEmail, createContactUrl, openContactUrl } from '@/features/contact/contact-channel';
 import { copyText } from '@/shared/lib/copy-text';
 
 const fieldClass =
@@ -83,7 +83,18 @@ export function ContactForm({ topics }: { topics?: string[] }) {
         <div role="status" className="space-y-3 text-sm leading-6 text-muted-foreground">
           <p>
             Your message is ready in {contactChannel === 'whatsapp' ? 'WhatsApp' : 'your email app'}. Press send there to
-            reach us. Nothing opened? Copy the message and email it to{' '}
+            reach us. Nothing opened?{' '}
+            {contactChannel === 'whatsapp' ? (
+              <>
+                <a href={createContactUrl(sentMessage)} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">
+                  Open WhatsApp
+                </a>
+                , or copy
+              </>
+            ) : (
+              'Copy'
+            )}{' '}
+            the message and email it to{' '}
             <a href={`mailto:${contactEmail}`} className="underline">
               {contactEmail}
             </a>
