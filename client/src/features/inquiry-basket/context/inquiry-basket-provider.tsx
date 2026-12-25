@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { InquiryBasketContext } from '@/features/inquiry-basket/context/inquiry-basket-context';
-import { minimumQuantity, parseStoredBasket } from '@/features/inquiry-basket/lib/stored-basket';
+import { parseStoredBasket } from '@/features/inquiry-basket/lib/stored-basket';
 import { parseStoredDesigns, type SavedDesign } from '@/features/studio/data/saved-design';
 import type { InquiryItem } from '@/shared/types/catalogue';
 
@@ -89,7 +89,7 @@ export function InquiryBasketProvider({ children }: { children: ReactNode }) {
   const updateQuantity = useCallback((productSlug: string, quantity: number) => {
     setItems((currentItems) =>
       currentItems.map((item) =>
-        item.productSlug === productSlug ? { ...item, quantity: Math.max(minimumQuantity(productSlug), quantity) } : item,
+        item.productSlug === productSlug ? { ...item, quantity: Math.max(1, quantity) } : item,
       ),
     );
   }, []);

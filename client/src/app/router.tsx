@@ -26,6 +26,10 @@ export const router = createRouter([
         lazy: async () => ({ Component: (await import('@/features/studio/routes/studio-page')).StudioPage }),
       },
       {
+        path: 'your-wall',
+        lazy: async () => ({ Component: (await import('@/features/your-wall/routes/your-wall-page')).YourWallPage }),
+      },
+      {
         path: 'collections',
         // Collections now live inside the gifting service. Old links keep working.
         element: <Navigate to="/services/gifting" replace />,

@@ -1,5 +1,4 @@
-import { Component, Suspense, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import { Suspense, useRef, useState } from 'react';
 
 import { isPreview } from '@/shared/config/env';
 
@@ -7,30 +6,8 @@ import { viewerGroups } from '../data/options';
 import { lookImage } from '../data/services';
 import type { StudioConfig, StudioService } from '../data/types';
 import { scenes } from '../scenes';
-
-function supportsWebGl() {
-  try {
-    return Boolean(document.createElement('canvas').getContext('webgl2'));
-  } catch {
-    return false;
-  }
-}
-
-class SceneBoundary extends Component<{ fallback: ReactNode; children: ReactNode; onFail: () => void }, { failed: boolean }> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  componentDidCatch() {
-    this.props.onFail();
-  }
-
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
+import { SceneBoundary } from './scene-boundary';
+import { supportsWebGl } from './web-gl';
 
 function StillImage({ message, onRetry, service }: { service: StudioService; message: string; onRetry?: () => void }) {
   return (

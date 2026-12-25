@@ -169,6 +169,11 @@ function Summary({ config, query, service }: { service: StudioService; config: S
           Get a quote
         </a>
       </div>
+      {service.slug === 'wall-panelling' ? (
+        <Link to={`/your-wall?${query}`} className="flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">
+          See this on a photo of your wall
+        </Link>
+      ) : null}
     </div>
   );
 }

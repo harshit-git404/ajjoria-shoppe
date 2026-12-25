@@ -78,8 +78,8 @@ export function ProductDetailPage() {
 
           <div className="grid gap-4 border-y border-border py-6 md:grid-cols-2">
             <div>
-              <p className="mb-2 text-xs uppercase tracking-[0.16em] text-secondary">Minimum order</p>
-              <p className="text-sm leading-7 text-primary">{product.minQuantity} pieces</p>
+              <p className="mb-2 text-xs uppercase tracking-[0.16em] text-secondary">Price</p>
+              <p className="text-sm leading-7 text-primary">Ask us for a quote</p>
             </div>
             <div>
               <p className="mb-2 text-xs uppercase tracking-[0.16em] text-secondary">Customization</p>
@@ -111,10 +111,6 @@ export function ProductDetailPage() {
             <div>
               <p className="mb-3 text-xs uppercase tracking-[0.16em] text-secondary">Customization support</p>
               <p className="text-sm leading-7 text-muted-foreground">{product.customizationNote}</p>
-            </div>
-            <div>
-              <p className="mb-3 text-xs uppercase tracking-[0.16em] text-secondary">Sustainability</p>
-              <p className="text-sm leading-7 text-muted-foreground">{product.sustainability}</p>
             </div>
           </div>
 

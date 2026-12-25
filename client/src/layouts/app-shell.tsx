@@ -7,6 +7,8 @@ import { InquiryDrawer } from '@/features/inquiry-basket/components/inquiry-draw
 import { useInquiryBasket } from '@/features/inquiry-basket/context/inquiry-basket-context';
 import { services } from '@/features/studio/data/services';
 
+const links = [...services.map((service) => ({ to: `/services/${service.slug}`, label: service.name })), { to: '/your-wall', label: 'Try on your wall' }];
+
 function Brand() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Ajjoria home">
@@ -29,13 +31,13 @@ export function AppShell() {
         <div className="mx-auto flex h-[67px] max-w-[1600px] items-center justify-between gap-6 px-4 md:px-8">
           <Brand />
           <nav aria-label="Services" className="hidden items-center gap-6 xl:flex">
-            {services.map((service) => (
+            {links.map((link) => (
               <NavLink
-                key={service.slug}
-                to={`/services/${service.slug}`}
+                key={link.to}
+                to={link.to}
                 className={({ isActive }) => `whitespace-nowrap border-b py-1 text-sm ${isActive ? 'border-secondary font-semibold text-primary' : 'border-transparent text-muted-foreground hover:text-primary'}`}
               >
-                {service.name}
+                {link.label}
               </NavLink>
             ))}
           </nav>
@@ -60,7 +62,7 @@ export function AppShell() {
         </div>
         {menuOpen ? (
           <nav id="site-menu" aria-label="Services" className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-border bg-background px-4 pb-6 xl:hidden">
-            {[...services.map((service) => ({ to: `/services/${service.slug}`, label: service.name })), { to: '/#contact', label: 'Contact' }].map((item) => (
+            {[...links, { to: '/#contact', label: 'Contact' }].map((item) => (
               <Link key={item.to} to={item.to} className="block border-b border-border py-3.5 font-display text-xl text-primary">
                 {item.label}
               </Link>
@@ -78,8 +80,8 @@ export function AppShell() {
             <p className="max-w-xs text-sm leading-6 text-muted-foreground">Complete home interiors from Dehradun. Everything except the construction.</p>
           </div>
           <nav aria-label="All services" className="grid gap-2.5 text-sm">
-            {services.map((service) => (
-              <Link key={service.slug} to={`/services/${service.slug}`} className="text-primary hover:underline">{service.name}</Link>
+            {links.map((link) => (
+              <Link key={link.to} to={link.to} className="text-primary hover:underline">{link.label}</Link>
             ))}
           </nav>
           <div className="grid content-start gap-2.5 text-sm">

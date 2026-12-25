@@ -31,12 +31,11 @@ export function ProductCard({ index = 0, product }: { index?: number; product: P
           </div>
           <div className="space-y-5 p-6">
             <div className="space-y-2">
-              <p className="text-xs uppercase tracking-[0.16em] text-secondary">Minimum {product.minQuantity} pieces</p>
               <h3 className="font-display text-2xl leading-tight text-primary">{product.name}</h3>
               <p className="text-sm leading-6 text-muted-foreground">{product.subtitle}</p>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-sm font-semibold text-primary">{product.priceLabel}</span>
+              <span className="text-sm font-semibold text-primary">See details</span>
               <span className="material-symbols-outlined text-[20px] text-secondary transition duration-500 group-hover:translate-x-1">
                 arrow_forward
               </span>

@@ -37,7 +37,7 @@ export function RoomHero() {
       <div className="relative mx-auto w-full max-w-[1600px] px-5 pb-10 pt-[44dvh] text-white md:px-16 md:py-20">
         <h1 className="max-w-[11ch] text-balance font-display text-5xl leading-[1.05] md:text-7xl">Your home, finished beautifully.</h1>
         <p className="mt-6 max-w-md text-lg leading-8 text-white/84">
-          Kitchens, walls, ceilings, wardrobes and décor from one team. Design each one here and see it before you spend.
+          Kitchens, walls, ceilings, wardrobes and décor in Dehradun, with one person to call. Design each one here and see it before you spend.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link to={`/services/interior-design?${toQuery(room.config)}`} className="rounded-full bg-[#e7c185] px-7 py-4 text-sm font-semibold text-[#281900] hover:bg-[#edd09d]">

@@ -123,23 +123,30 @@ export function InquiryDrawer() {
                           <Link to={`/product/${product.slug}`} onClick={closeDrawer} className="font-display text-xl text-primary hover:text-secondary">
                             {product.name}
                           </Link>
-                          <p className="mt-1 text-xs uppercase tracking-[0.14em] text-muted-foreground">Minimum {product.minQuantity} pieces</p>
                         </div>
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center rounded-full border border-border bg-white/80">
                             <button
                               type="button"
-                              onClick={() => updateQuantity(product.slug, item.quantity - 5)}
-                              disabled={item.quantity <= product.minQuantity}
+                              onClick={() => updateQuantity(product.slug, item.quantity - 1)}
+                              disabled={item.quantity <= 1}
                               aria-label={`Decrease quantity for ${product.name}`}
                               className="flex h-9 w-9 items-center justify-center text-primary disabled:opacity-30"
                             >
                               <span className="material-symbols-outlined text-[18px]">remove</span>
                             </button>
-                            <span className="min-w-8 text-center text-sm font-semibold text-primary">{item.quantity}</span>
+                            <input
+                              type="number"
+                              min={1}
+                              max={9999}
+                              value={item.quantity}
+                              onChange={(event) => updateQuantity(product.slug, Math.min(9999, Math.floor(Number(event.target.value)) || 1))}
+                              aria-label={`Quantity for ${product.name}`}
+                              className="w-12 bg-transparent text-center text-sm font-semibold text-primary [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+                            />
                             <button
                               type="button"
-                              onClick={() => updateQuantity(product.slug, item.quantity + 5)}
+                              onClick={() => updateQuantity(product.slug, item.quantity + 1)}
                               aria-label={`Increase quantity for ${product.name}`}
                               className="flex h-9 w-9 items-center justify-center text-primary"
                             >

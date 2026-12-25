@@ -31,7 +31,7 @@ export function createBasketInquiryMessage(items: InquiryItem[], designs: SavedD
     lines.push('', 'I would like help choosing where to start.');
   }
 
-  lines.push('', 'My city:', 'When I want to start:');
+  lines.push('', 'My area in Dehradun:', 'When I want to start:');
   return lines.join('\n');
 }
 

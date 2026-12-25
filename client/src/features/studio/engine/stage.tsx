@@ -2,11 +2,12 @@ import { Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import * as THREE from 'three';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 
+import { ContextGuard } from './context-guard';
 import type { Vec3 } from './parts';
 
 RectAreaLightUniformsLib.init();
@@ -94,23 +95,6 @@ function Lights({ mood, span }: { mood: Mood; span: number }) {
       </Environment>
     </>
   );
-}
-
-/** Phones take the graphics chip back from a page when memory runs low, which leaves a blank box. Report it so the viewer can offer a reload. */
-function ContextGuard() {
-  const canvas = useThree((state) => state.gl.domElement);
-  const [lost, setLost] = useState(false);
-
-  useEffect(() => {
-    const onLost = () => setLost(true);
-    canvas.addEventListener('webglcontextlost', onLost);
-    return () => canvas.removeEventListener('webglcontextlost', onLost);
-  }, [canvas]);
-
-  if (lost) {
-    throw new Error('The browser took back the graphics context.');
-  }
-  return null;
 }
 
 function Effects({ rich }: { rich: boolean }) {

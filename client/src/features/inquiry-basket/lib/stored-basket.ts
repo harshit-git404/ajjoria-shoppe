@@ -9,10 +9,6 @@ const storedItemSchema = z.object({
   note: z.string().optional(),
 });
 
-export function minimumQuantity(productSlug: string) {
-  return getProductBySlug(productSlug)?.minQuantity ?? 1;
-}
-
 /**
  * localStorage is outside our control (old versions of the site, browser extensions, manual edits),
  * so it is checked like any other untrusted input. Bad entries are dropped instead of crashing the page.
@@ -36,7 +32,7 @@ export function parseStoredBasket(raw: string | null): InquiryItem[] {
         return [];
       }
 
-      return [{ ...result.data, quantity: Math.max(result.data.quantity, minimumQuantity(result.data.productSlug)) }];
+      return [result.data];
     });
   } catch {
     return [];

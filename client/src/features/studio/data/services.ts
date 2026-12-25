@@ -72,7 +72,7 @@ const wallPanelling: StudioService = {
       return 'Keep this one to dry walls. If the wall has damp or backs onto a bathroom, choose WPC or PVC.';
     }
     if (material === 'stone' && room === 'bedroom') {
-      return 'Natural stone is heavy. We check what your wall can carry before recommending it.';
+      return 'Natural stone is heavy. Ask us whether your wall can carry it before you decide.';
     }
     return null;
   },
@@ -86,7 +86,7 @@ const wallPanelling: StudioService = {
       { name: 'Natural stone', bestFor: 'One statement wall', care: 'Seal it periodically', watchOut: 'Weight and fixing cost' },
     ],
   },
-  includes: ['Site measurement and damp check', 'Material samples at your home', 'Wiring for lights and TV', 'Panel making and installation'],
+  includes: ['Free home visit and wall measurement', 'Material samples at your home', 'Wiring for lights and TV', 'Panel making and installation'],
 };
 
 
@@ -164,7 +164,7 @@ const modularKitchen: StudioService = {
       { name: 'PU paint', bestFor: 'Deep, seamless colour and shaker frames', care: 'Soft cloth, mild soap', watchOut: 'Costs more; chips need repainting' },
     ],
   },
-  includes: ['Kitchen measurement and plumbing check', 'Storage planned around how you cook', 'Cabinets, counters and appliance fitting', 'Splashback, lighting and handover'],
+  includes: ['Free home visit and kitchen measurement', 'Storage planned around how you cook', 'Cabinets, counters and appliance fitting', 'Splashback, lighting and handover'],
 };
 
 const falseCeiling: StudioService = {
@@ -239,7 +239,7 @@ const falseCeiling: StudioService = {
       { name: 'PVC', bestFor: 'Bathrooms, balconies and kitchens', care: 'Wipe clean', watchOut: 'Visible joints, less premium look' },
     ],
   },
-  includes: ['Slab height and beam survey', 'Lighting and wiring plan', 'Framing, boarding and finishing', 'Paint-ready handover with lights fitted'],
+  includes: ['Free home visit and ceiling height check', 'Lighting and wiring plan', 'Framing, boarding and finishing', 'Paint-ready handover with lights fitted'],
 };
 
 const wardrobes: StudioService = {
@@ -304,7 +304,7 @@ const wardrobes: StudioService = {
       { name: 'Fluted glass', bestFor: 'Dressing areas and lit displays', care: 'Glass cleaner', watchOut: 'Contents stay partly visible' },
     ],
   },
-  includes: ['A storage count of what you own', 'Shelf, drawer and hanging plan', 'Carcass, shutters and soft-close fittings', 'Sensor lighting and installation'],
+  includes: ['Free home visit and a count of what you store', 'Shelf, drawer and hanging plan', 'Carcass, shutters and soft-close fittings', 'Sensor lighting and installation'],
 };
 
 const interiorDesign: StudioService = {
@@ -360,7 +360,7 @@ const interiorDesign: StudioService = {
       { name: 'Accents', bestFor: 'Save: swap with the season', care: 'Easy', watchOut: 'Two accent colours are enough' },
     ],
   },
-  includes: ['Home visit and room measurements', 'Layout, mood and material plan', '3D views of your actual rooms', 'One team from civil finishing to styling'],
+  includes: ['Free home visit and room measurements', 'Layout, mood and material plan', '3D views of your actual rooms', 'One person to call from first visit to final styling'],
 };
 
 const homeDecor: StudioService = {
@@ -410,7 +410,7 @@ const homeDecor: StudioService = {
       { name: 'Lighting', bestFor: 'Three sources per room, warm bulbs', care: 'Dust the shades', watchOut: 'One bright ceiling light flattens a room' },
     ],
   },
-  includes: ['Styling visit or photo consultation', 'Shopping list matched to your budget', 'Sourcing, delivery and placement', 'Custom curtains, rugs and cushions'],
+  includes: ['Free styling visit', 'Shopping list matched to your budget', 'Sourcing, delivery and placement', 'Custom curtains, rugs and cushions'],
 };
 
 const gifting: StudioService = {
@@ -443,7 +443,7 @@ const gifting: StudioService = {
   ],
   advice: ({ box }) =>
     ['oak', 'teak', 'walnut', 'smoked', 'ash'].includes(box)
-      ? 'Wooden boxes get kept and reused, but they add weight. Ask about shipping if gifts go to many cities.'
+      ? 'Wooden boxes get kept and reused, but they add weight. Ask us about delivery before choosing one.'
       : null,
   materials: {
     title: 'Choosing the box',
@@ -452,7 +452,7 @@ const gifting: StudioService = {
       { name: 'Wooden box', bestFor: 'Senior clients, weddings, keepsakes', care: 'Dry cloth', watchOut: 'Heavier and slower to make' },
     ],
   },
-  includes: ['Help choosing contents for your budget', 'Name cards and personal notes', 'Packing by hand', 'Delivery to one or many addresses'],
+  includes: ['Help choosing contents for your budget', 'Name cards and personal notes', 'Packing by hand', 'Delivery in Dehradun'],
 };
 
 export const services: StudioService[] = [interiorDesign, modularKitchen, wallPanelling, falseCeiling, wardrobes, homeDecor, gifting];

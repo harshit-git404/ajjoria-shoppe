@@ -8,8 +8,8 @@ import { lookImage, services } from '@/features/studio/data/services';
 
 const steps = [
   { title: 'Design it here', body: 'Choose materials, colours and sizes. Add every room you like to one project.' },
-  { title: 'We visit and measure', body: 'You see real samples in your own light, and get a written quote for the exact design.' },
-  { title: 'We make and install', body: 'One team handles the carpentry, electrical work, finishing and styling.' },
+  { title: 'We visit, free', body: 'We come to your home in Dehradun with real samples, measure, and give you a written quote for the exact design.' },
+  { title: 'We get it done', body: 'We manage the carpenters, electricians and installers. You only ever call us.' },
 ];
 
 // Column spans for a 6-column grid: a wide pair, a row of three, then a closing pair.
@@ -45,6 +45,19 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="hero-gradient text-white">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-10 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
+          <img src={`${import.meta.env.BASE_URL}looks/your-wall.webp`} alt="A plain painted wall on the left, and the same wall with fluted walnut panels on the right" width={1500} height={1000} loading="lazy" className="w-full rounded-[1.25rem]" />
+          <div className="space-y-6">
+            <h2 className="section-heading text-balance">Now try it on your own wall.</h2>
+            <p className="max-w-md text-base leading-7 text-white/80">Take a photo of your room and see real 3D panels on your wall, behind your sofa, in your light. The photo stays on your phone.</p>
+            <Link to="/your-wall" className="inline-flex rounded-full bg-[#e7c185] px-7 py-4 text-sm font-semibold text-[#281900] hover:bg-[#edd09d]">
+              Try it on your wall
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#f5f3f2] py-20 md:py-28">
         <div className="container-luxury">
           <div className="mb-10 max-w-2xl space-y-4">
@@ -73,7 +86,7 @@ export function HomePage() {
         <div className="container-luxury grid items-start gap-12 py-20 md:grid-cols-[0.8fr_1.2fr] md:py-28">
           <div className="space-y-6 text-white">
             <h2 className="section-heading">Tell us about your home.</h2>
-            <p className="text-base leading-7 text-white/80">A rough idea is enough. Mention your city, which rooms, and when you’d like to start.</p>
+            <p className="text-base leading-7 text-white/80">A rough idea is enough. Tell us your area in Dehradun, which rooms, and when you’d like to start. The home visit is free.</p>
             {whatsappLabel ? (
               <a href={createContactUrl('Hello Ajjoria, I would like to know more.')} target="_blank" rel="noreferrer" className="block w-fit text-xl text-[#e7c185] underline underline-offset-4">
                 WhatsApp {whatsappLabel}

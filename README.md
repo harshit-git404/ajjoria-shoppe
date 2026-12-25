@@ -20,6 +20,16 @@ After changing a scene or a look, retake its sample pictures (needs Playwright):
 
 The gifting products use the same studio for their pictures. Each box is described in `client/src/content/catalogue/gift-designs.ts`; redo them with `npm run looks --workspace client -- gift-`. They are illustrations, so swap in real product photos when you have them.
 
+## How "Try on your wall" works
+
+`client/src/features/your-wall/` puts live 3D panels on a photo of the customer's own wall. The photo stays in the browser; nothing is uploaded.
+
+1. **Mark wall.** The visitor drags four dots to the wall's corners. `lib/perspective.ts` uses them to work out where the camera stood, and gives the 3D camera the same position and lens.
+2. **Find the furniture.** `lib/wall-mask.ts` fills the wall colour outwards until it meets an outline. What it can't reach is furniture, and stays in front. The Touch up step fixes mistakes by hand.
+3. **Stack the layers.** Photo, then 3D panel, then the real wall's light and shadow, then the cut-out furniture (`lib/layers.ts`).
+
+It struggles with busy wallpaper, furniture the same colour as the wall, and walls that are mostly hidden. The sample room is a render from our own studio, not a customer's home.
+
 ## Where inquiries go
 
 Inquiries open WhatsApp on the owner's number, set in `client/src/shared/config/env.ts`. To change it, set `VITE_WHATSAPP_NUMBER` in `client/.env` (digits only, country code first) and rebuild. If it is empty, inquiries open as an email to ajjoria.shoppe@gmail.com. The code is `client/src/features/contact/contact-channel.ts`.

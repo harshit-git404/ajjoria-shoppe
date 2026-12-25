@@ -28,7 +28,7 @@ export function ContactForm({ topics }: { topics?: string[] }) {
         ['Phone', read('phone')],
         ['Email', read('email')],
         ['Service', read('topic')],
-        ['City', read('city')],
+        ['Area in Dehradun', read('area')],
       ]
         .filter(([, value]) => value)
         .map(([label, value]) => `${label}: ${value}`),
@@ -55,8 +55,8 @@ export function ContactForm({ topics }: { topics?: string[] }) {
           <input name="email" type="email" autoComplete="email" className={fieldClass} />
         </label>
         <label className="block space-y-2.5">
-          <span className={labelClass}>City</span>
-          <input name="city" type="text" autoComplete="address-level2" className={fieldClass} />
+          <span className={labelClass}>Area in Dehradun</span>
+          <input name="area" type="text" autoComplete="address-level3" className={fieldClass} />
         </label>
       </div>
       {topics ? (

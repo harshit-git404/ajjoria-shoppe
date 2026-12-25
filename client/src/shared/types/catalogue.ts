@@ -17,14 +17,11 @@ export interface Product {
   longDescription: string;
   materials: string[];
   features: string[];
-  minQuantity: number;
   customizable: boolean;
   customizationNote: string;
   tags: string[];
   featured: boolean;
-  sustainability: string;
   images: CatalogueImage[];
-  priceLabel: string;
 }
 
 export interface Collection {
