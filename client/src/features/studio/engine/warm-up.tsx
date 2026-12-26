@@ -96,13 +96,13 @@ export function WarmUp({ composer, onReady }: { composer: RefObject<EffectCompos
         () => (last ? compile(null, new THREE.Mesh(screenQuad, last), unlit) : null),
       ];
 
-      // One at a time. Sending them all together fills the driver's queue, and then the page has to wait for it again.
-      for (const job of jobs) {
-        if (cancelled) {
-          return;
+      // A few at a time. Sending them all together fills the driver's queue, and then the page has to wait for it again.
+      const work = async () => {
+        for (let job = jobs.shift(); job && !cancelled; job = jobs.shift()) {
+          await job();
         }
-        await job();
-      }
+      };
+      await Promise.all([work(), work(), work()]);
     }
 
     // Warming up only saves time. If it fails or gets stuck, draw anyway.
