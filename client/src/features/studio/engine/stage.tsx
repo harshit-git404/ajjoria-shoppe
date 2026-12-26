@@ -1,14 +1,16 @@
 import { Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Bloom, EffectComposer, N8AO, SMAA, ToneMapping } from '@react-three/postprocessing';
-import { ToneMappingMode } from 'postprocessing';
-import { useEffect } from 'react';
-import type { ReactNode } from 'react';
+import { ToneMappingMode, type EffectComposer as Composer } from 'postprocessing';
+import { useContext, useEffect, useRef, useState } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import * as THREE from 'three';
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
 
 import { ContextGuard } from './context-guard';
 import type { Vec3 } from './parts';
+import { StageReady } from './stage-ready';
+import { WarmUp } from './warm-up';
 
 RectAreaLightUniformsLib.init();
 
@@ -97,10 +99,10 @@ function Lights({ mood, span }: { mood: Mood; span: number }) {
   );
 }
 
-function Effects({ rich }: { rich: boolean }) {
+function Effects({ composer, rich }: { composer: RefObject<Composer | null>; rich: boolean }) {
   // AO darkens corners and joints where light struggles to reach. It is the biggest single step from "3D model" to "photo".
   return rich ? (
-    <EffectComposer multisampling={0}>
+    <EffectComposer ref={composer} multisampling={0}>
       <N8AO aoRadius={0.7} distanceFalloff={0.6} intensity={2.6} color="#2a1c10" quality="medium" halfRes />
       {/* Neutral tone mapping keeps colours true to the swatch, which matters more here than a filmic look. */}
       <Bloom mipmapBlur intensity={0.35} luminanceThreshold={1.5} luminanceSmoothing={0.2} />
@@ -108,7 +110,7 @@ function Effects({ rich }: { rich: boolean }) {
       <SMAA />
     </EffectComposer>
   ) : (
-    <EffectComposer multisampling={4}>
+    <EffectComposer ref={composer} multisampling={4}>
       <Bloom mipmapBlur intensity={0.3} luminanceThreshold={1.5} luminanceSmoothing={0.2} />
       <ToneMapping mode={ToneMappingMode.NEUTRAL} />
     </EffectComposer>
@@ -119,10 +121,14 @@ export default function Stage({ children, label, mood, span, view }: { children:
   // Touch devices get the lighter pipeline: phones overheat long before they run out of pixels.
   const rich = !window.matchMedia('(pointer: coarse)').matches;
 
+  const composer = useRef<Composer | null>(null);
+  const onReady = useContext(StageReady);
+  const [warm, setWarm] = useState(false);
+
   return (
     <Canvas
       // Draw only when something changes, instead of 60 times a second. Saves battery and keeps laptops quiet.
-      frameloop="demand"
+      frameloop={warm ? 'demand' : 'never'}
       shadows="percentage"
       dpr={[1, rich ? 1.75 : 1.5]}
       camera={{ fov, near: 0.1, far: 60, position: [0, 1.4, 6] }}
@@ -136,7 +142,14 @@ export default function Stage({ children, label, mood, span, view }: { children:
       {children}
       <ContextGuard />
       <CameraRig view={view} />
-      <Effects rich={rich} />
+      <Effects composer={composer} rich={rich} />
+      <WarmUp
+        composer={composer}
+        onReady={() => {
+          setWarm(true);
+          onReady();
+        }}
+      />
     </Canvas>
   );
 }

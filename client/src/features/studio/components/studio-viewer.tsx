@@ -5,6 +5,7 @@ import { isPreview } from '@/shared/config/env';
 import { viewerGroups } from '../data/options';
 import { lookImage } from '../data/services';
 import type { StudioConfig, StudioService } from '../data/types';
+import { StageReady } from '../engine/stage-ready';
 import { scenes } from '../scenes';
 import { SceneBoundary } from './scene-boundary';
 import { ViewerToggle } from './viewer-toggle';
@@ -35,6 +36,7 @@ interface ViewerProps {
 export function StudioViewer({ config, onChange, service }: ViewerProps) {
   const [canRender] = useState(supportsWebGl);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const frame = useRef<HTMLDivElement>(null);
   const Scene = scenes[service.slug];
@@ -46,6 +48,7 @@ export function StudioViewer({ config, onChange, service }: ViewerProps) {
       message="The 3D preview stopped. Your choices are safe."
       onRetry={() => {
         setFailed(false);
+        setReady(false);
         setAttempt(attempt + 1);
       }}
     />
@@ -69,9 +72,12 @@ export function StudioViewer({ config, onChange, service }: ViewerProps) {
     <div ref={frame} data-studio-frame className="relative h-full w-full overflow-hidden bg-muted">
       {canRender ? (
         <SceneBoundary key={attempt} fallback={stopped} onFail={() => setFailed(true)}>
-          <Suspense fallback={<StillImage service={service} message="Loading live preview" />}>
-            <Scene config={config} />
-          </Suspense>
+          <StageReady value={() => setReady(true)}>
+            <Suspense fallback={null}>
+              <Scene config={config} />
+            </Suspense>
+          </StageReady>
+          {ready ? null : <StillImage service={service} message="Loading live preview" />}
         </SceneBoundary>
       ) : (
         unavailable
@@ -86,7 +92,7 @@ export function StudioViewer({ config, onChange, service }: ViewerProps) {
                 <ViewerToggle key={group.id} group={group} config={config} onChange={onChange} />
               ))}
           </div>
-          {isPreview ? null : (
+          {isPreview || !ready ? null : (
             <button
               type="button"
               onClick={downloadImage}

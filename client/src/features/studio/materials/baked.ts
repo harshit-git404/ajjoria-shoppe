@@ -15,6 +15,9 @@ const loading = new Map<string, Promise<void>>();
 /** The picture if it has arrived, otherwise null. */
 export const bakedImage = (id: string) => images.get(id) ?? null;
 
+/** Resolves when every picture asked for so far has arrived or failed. */
+export const bakedSettled = () => Promise.all(loading.values());
+
 export function loadBaked(id: string) {
   let promise = loading.get(id);
 
