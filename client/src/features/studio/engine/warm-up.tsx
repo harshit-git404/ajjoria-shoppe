@@ -31,10 +31,25 @@ function findMaterials(root: unknown) {
   return found;
 }
 
+/** One stand-in for each different surface in the room. Parts that share a material and shadow setting share its code. */
+function surfaces(scene: THREE.Scene) {
+  const unique = new Map<string, THREE.Mesh>();
+  scene.traverse((object) => {
+    if (object instanceof THREE.Mesh && object.material instanceof THREE.Material) {
+      const key = `${object.material.uuid} ${object.receiveShadow} ${Object.keys(object.geometry.attributes).join()}`;
+      if (!unique.has(key)) {
+        // A copy without children, so that only this one surface is prepared.
+        unique.set(key, object.clone(false));
+      }
+    }
+  });
+  return [...unique.values()];
+}
+
 /**
  * The graphics driver must translate every material into its own machine code before first use. three.js normally
- * waits for each one in turn, which froze the page for about 7 seconds on a first visit. Here they are all
- * started at once in the background, and the first frame is drawn only when they are ready.
+ * stops the page until each one is done, which froze it for about 7 seconds on a first visit. Here the driver works
+ * in the background, the page stays usable, and the first frame is drawn when everything is ready.
  */
 export function WarmUp({ composer, onReady }: { composer: RefObject<EffectComposer | null>; onReady: () => void }) {
   const gl = useThree((state) => state.gl);
@@ -53,17 +68,15 @@ export function WarmUp({ composer, onReady }: { composer: RefObject<EffectCompos
     const screenQuad = new THREE.PlaneGeometry(2, 2);
     // The effects' own quads have no normals. With them, three.js would prepare a version nobody uses.
     screenQuad.deleteAttribute('normal');
+    // Effects ignore the room's lights, which would also change their code.
+    const unlit = new THREE.Scene();
+    // three.js draws shadows with a material of its own, so prepare an identical one.
+    const box = new THREE.BoxGeometry();
+    const shadow = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
 
-    const quads = (materials: Iterable<THREE.Material>) => {
-      const group = new THREE.Scene();
-      for (const material of materials) {
-        group.add(new THREE.Mesh(screenQuad, material));
-      }
-      return group;
-    };
-    const compile = (target: THREE.WebGLRenderTarget | null, root: THREE.Object3D) => {
+    const compile = (target: THREE.WebGLRenderTarget | null, mesh: THREE.Mesh, room: THREE.Scene) => {
       gl.setRenderTarget(target);
-      const done = gl.compileAsync(root, camera);
+      const done = gl.compileAsync(mesh, camera, room);
       gl.setRenderTarget(null);
       return done;
     };
@@ -72,19 +85,28 @@ export function WarmUp({ composer, onReady }: { composer: RefObject<EffectCompos
       // A surface with its texture needs different code from a plain one, so let the textures arrive first.
       await Promise.race([bakedSettled(), pause(4000)]);
       await pause(50);
-      if (cancelled) {
-        return;
-      }
+
       const passes = composer.current?.passes ?? [];
-      await Promise.all([compile(buffer, scene), compile(buffer, quads(findMaterials(passes)))]);
       const last = passes.at(-1)?.fullscreenMaterial;
-      if (last && !cancelled) {
-        await compile(null, quads([last]));
+      const effects = findMaterials(passes).filter((material) => material !== last);
+      const jobs = [
+        ...surfaces(scene).map((mesh) => () => compile(buffer, mesh, scene)),
+        () => compile(buffer, new THREE.Mesh(box, shadow), scene),
+        ...effects.map((material) => () => compile(buffer, new THREE.Mesh(screenQuad, material), unlit)),
+        () => (last ? compile(null, new THREE.Mesh(screenQuad, last), unlit) : null),
+      ];
+
+      // One at a time. Sending them all together fills the driver's queue, and then the page has to wait for it again.
+      for (const job of jobs) {
+        if (cancelled) {
+          return;
+        }
+        await job();
       }
     }
 
     // Warming up only saves time. If it fails or gets stuck, draw anyway.
-    void Promise.race([run(), pause(15000)])
+    void Promise.race([run(), pause(30000)])
       .catch(() => {})
       .then(() => {
         if (!cancelled) {
@@ -92,6 +114,7 @@ export function WarmUp({ composer, onReady }: { composer: RefObject<EffectCompos
         }
         buffer.dispose();
         screenQuad.dispose();
+        box.dispose();
       });
     return () => {
       cancelled = true;
