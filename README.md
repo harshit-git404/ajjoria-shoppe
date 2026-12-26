@@ -93,10 +93,24 @@ Frontend runs on `http://localhost:5173` and backend runs on `http://localhost:4
 ```bash
 npm run dev:client
 npm run dev:server
-npm run build
+npm run build          # the website, into client/dist
+npm run build:server   # the backend, needs server/.env. The website doesn't use it yet
 npm run lint
 npm run typecheck
 ```
+
+## Going live
+
+The website is plain files: build it, then serve `client/dist`. It needs no database and no environment variables.
+
+| Setting | Value |
+| --- | --- |
+| Install | `npm install` at the repo root |
+| Build command | `npm run build` |
+| Output folder | `client/dist` |
+| Node version | 22 |
+
+`client/public/.htaccess` makes addresses like `/services/gifting` work when opened directly, and sets caching.
 
 ## Architecture Notes
 

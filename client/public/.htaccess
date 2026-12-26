@@ -2,6 +2,20 @@ RewriteEngine On
 RewriteBase /
 RewriteRule ^index\.html$ - [L]
 
+# A missing file is a real 404. Sending the home page in its place would hand the browser HTML where it expects code.
+RewriteRule ^(assets|looks|work)/ - [L]
+
+# Every other address, such as /services/gifting, is a page inside the app.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.html [L]
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Always check for a new index.html, or visitors keep seeing the old site after a deploy.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
