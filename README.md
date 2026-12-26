@@ -105,7 +105,8 @@ The website is plain files: build it, then serve `client/dist`. It needs no data
 
 | Setting | Value |
 | --- | --- |
-| Install | `npm install` at the repo root |
+| Root directory | the repo root (`./`), not `client`, because the lock file lives at the root |
+| Install | `npm install` |
 | Build command | `npm run build` |
 | Output folder | `client/dist` |
 | Node version | 22 |
