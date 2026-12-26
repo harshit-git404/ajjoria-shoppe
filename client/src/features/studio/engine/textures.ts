@@ -2,7 +2,6 @@ import * as THREE from 'three';
 
 import {
   drawArtwork,
-  drawFinish,
   drawFloor,
   drawRug,
   drawTiles,
@@ -15,11 +14,12 @@ import { getFinish } from '../materials/finishes';
 
 const cache = new Map<string, THREE.Texture>();
 
-function cachedTexture(key: string, draw: () => HTMLCanvasElement, tile?: [number, number], rotation = 0) {
+function cachedTexture(key: string, draw: () => HTMLCanvasElement | HTMLImageElement, tile?: [number, number], rotation = 0) {
   let texture = cache.get(key);
 
   if (!texture) {
-    texture = new THREE.CanvasTexture(draw());
+    texture = new THREE.Texture(draw());
+    texture.needsUpdate = true;
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 8;
     if (tile) {
@@ -34,20 +34,15 @@ function cachedTexture(key: string, draw: () => HTMLCanvasElement, tile?: [numbe
   return texture;
 }
 
-export function finishTexture(id: string) {
-  const finish = getFinish(id);
-  return finish.pattern.type === 'plain'
-    ? null
-    : cachedTexture(`finish:${id}`, () => drawFinish(finish, finish.family === 'wood' ? 512 : 1024), finish.tile);
-}
+export const finishTexture = (id: string, image: HTMLImageElement) => cachedTexture(`finish:${id}`, () => image, getFinish(id).tile);
 
 export const weaveTexture = () => cachedTexture('weave', () => drawWeave(), [0.22, 0.22]);
 
-export function floorTexture(id: string, pattern: FloorPattern) {
+export function floorTexture(id: string, pattern: FloorPattern, image: HTMLImageElement) {
   const tile = pattern === 'plank' ? 1.1 : pattern === 'herringbone' ? 0.95 : 1.8;
   return cachedTexture(
     `floor:${id}:${pattern}`,
-    () => drawFloor(getFinish(id), pattern),
+    () => drawFloor(image, pattern),
     [tile, tile],
     pattern === 'herringbone' ? Math.PI / 4 : 0,
   );

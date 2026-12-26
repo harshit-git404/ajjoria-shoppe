@@ -1,9 +1,7 @@
-import { drawFinish } from '../materials/draw';
+import { bakedUrl } from '../materials/baked';
 import { getFinish } from '../materials/finishes';
 
-const cache = new Map<string, string>();
-
-/** Swatches use the same drawing code as the 3D materials, so the chip always matches the wall. */
+/** Swatches are baked by the same drawing code as the 3D materials, so the chip always matches the wall. */
 export function swatchBackground(id: string) {
   const finish = getFinish(id);
 
@@ -15,12 +13,5 @@ export function swatchBackground(id: string) {
     return finish.color;
   }
 
-  let image = cache.get(id);
-
-  if (!image) {
-    image = `url(${drawFinish(finish, 112).toDataURL('image/jpeg', 0.85)}) center / cover`;
-    cache.set(id, image);
-  }
-
-  return image;
+  return `url(${bakedUrl(`${id}-swatch`)}) center / cover`;
 }

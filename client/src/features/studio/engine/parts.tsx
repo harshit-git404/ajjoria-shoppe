@@ -6,6 +6,7 @@ import { getFinish } from '../materials/finishes';
 import type { FloorChoice } from './floor-choice';
 import { boxGeometry, type Grain } from './geometry';
 import { finishTexture, floorTexture, weaveTexture } from './textures';
+import { useBaked } from './use-baked';
 
 export type Vec3 = [number, number, number];
 export type Gloss = 'matte' | 'satin' | 'gloss';
@@ -15,7 +16,8 @@ export const FEET = 0.3048;
 /** One place that turns a finish id into a physically based material. */
 export function Surface({ finish: id, gloss }: { finish: string; gloss?: Gloss }) {
   const finish = getFinish(id);
-  const map = finishTexture(id);
+  const image = useBaked(id);
+  const map = image && finishTexture(id, image);
   const roughness = gloss === 'gloss' ? 0.08 : gloss === 'satin' ? 0.35 : gloss === 'matte' ? 0.72 : finish.roughness;
 
   return (
@@ -111,11 +113,12 @@ export function Turned({ children, points, ...rest }: Omit<ThreeElements['mesh']
 }
 
 export function Floor({ choice, depth, width, z }: { choice: FloorChoice; width: number; depth: number; z: number }) {
-  const map = floorTexture(choice.finish, choice.pattern);
+  const image = useBaked(choice.finish);
+  const map = image && floorTexture(choice.finish, choice.pattern, image);
   const geometry = boxGeometry([width, 0.02, depth], 0, 'vertical', [0, 0]);
   return (
     <mesh receiveShadow geometry={geometry} position={[0, -0.01, z]}>
-      <meshStandardMaterial map={map} roughness={choice.pattern === 'slab' ? 0.18 : 0.48} />
+      <meshStandardMaterial key={map ? 'textured' : 'plain'} map={map} color={map ? '#ffffff' : getFinish(choice.finish).color} roughness={choice.pattern === 'slab' ? 0.18 : 0.48} />
     </mesh>
   );
 }

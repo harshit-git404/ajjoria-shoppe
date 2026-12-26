@@ -2,7 +2,8 @@ import type { Finish } from './finishes';
 
 /**
  * Procedural textures: every wood and stone is computed from noise instead of loaded from a photo.
- * That means no licences, no downloads, and any colour we like. All noise here is periodic
+ * That means no licences and any colour we like. Woods and stones are slow to compute, so scripts/bake-textures.mjs saves
+ * them as pictures and drawFinish never runs in a visitor's browser. All noise here is periodic
  * (it wraps at the edges), so a texture can repeat across a wall without visible seams.
  */
 
@@ -194,7 +195,7 @@ export type FloorPattern = 'plank' | 'herringbone' | 'slab';
 
 function drawBoard(
   context: CanvasRenderingContext2D,
-  source: HTMLCanvasElement,
+  source: HTMLImageElement,
   [x, y, width, height]: [number, number, number, number],
   seed: number,
 ) {
@@ -221,8 +222,7 @@ function drawBoard(
 }
 
 /** Lays boards or slabs of a finish into one repeating floor tile. */
-export function drawFloor(finish: Finish, layout: FloorPattern, size = 1024) {
-  const source = drawFinish(finish, 512);
+export function drawFloor(source: HTMLImageElement, layout: FloorPattern, size = 1024) {
   const canvas = createCanvas(size, size);
   const context = canvas.getContext('2d')!;
 

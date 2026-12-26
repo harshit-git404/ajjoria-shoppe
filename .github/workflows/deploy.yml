@@ -1,0 +1,41 @@
+# Builds the website and publishes the finished files to the "live" branch.
+# Hostinger watches that branch and copies it to ajjoria.com. It can't build the site itself.
+name: Deploy website
+
+on:
+  push:
+    branches: [main, claude/affectionate-franklin-xibgpa]
+    paths: ['client/**', 'package.json', 'package-lock.json', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to push the live branch
+
+# If two pushes land close together, finish one before starting the next.
+concurrency: deploy-website
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # A mistake caught here never reaches customers.
+      - run: npm run lint --workspace client
+      - run: npm run build
+      - name: Publish client/dist to the live branch
+        working-directory: client/dist
+        run: |
+          git init -q -b live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          # Add to the branch's history, so an older version can be put back with git revert.
+          if git fetch -q origin live; then git reset -q --soft origin/live; fi
+          git add -A
+          git diff --cached --quiet || git commit -qm "Deploy ${{ github.sha }}"
+          git push origin live

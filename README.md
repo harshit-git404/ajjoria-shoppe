@@ -18,6 +18,8 @@ The chosen options live in the web address, for example `/services/wall-panellin
 
 After changing a scene or a look, retake its sample pictures (needs Playwright): start `npm run dev:client`, then `npm run looks --workspace client`.
 
+Woods and stones are drawn ahead of time, because drawing them in the browser froze the page for seconds. After changing one in `materials/draw.ts` or `materials/finishes.ts`, start `npm run dev:client`, then run `npm run textures --workspace client`.
+
 The gifting products use the same studio for their pictures. Each box is described in `client/src/content/catalogue/gift-designs.ts`; redo them with `npm run looks --workspace client -- gift-`. They are illustrations, so swap in real product photos when you have them.
 
 ## How "Use your photo" works
@@ -33,6 +35,10 @@ It struggles with busy wallpaper, objects the same colour as the surface (a whit
 ## Adding contractors' work and reviews
 
 Edit `client/src/content/work.ts` and put the photos and videos in `client/public/work/`. The file explains each step. The section appears on the home page and on the matching service page as soon as there is one entry, and stays hidden until then. Every entry names the contractor and needs `permission: true`, which means you have a written yes.
+
+## Putting changes live
+
+Push to GitHub. `.github/workflows/deploy.yml` checks and builds the site, then saves the finished files to the `live` branch, which Hostinger copies to ajjoria.com. Never edit `live` by hand. If a check fails, the old site stays up.
 
 ## Where inquiries go
 

@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --check .",
-    "looks": "node scripts/render-looks.mjs"
+    "looks": "node scripts/render-looks.mjs",
+    "textures": "node scripts/bake-textures.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
