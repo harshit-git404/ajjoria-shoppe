@@ -1,0 +1,1 @@
+function e(e){let[t,n]=e.split(`-`);return{finish:t,pattern:n??`plank`}}export{e as t};
